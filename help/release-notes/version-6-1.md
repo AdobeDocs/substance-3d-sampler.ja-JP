@@ -2,9 +2,9 @@
 description: 新機能、改善点、およびワークフローの機能強化について詳しくは、 Substance 3D Samplerバージョン6.1のリリースノートを確認してください。
 title: バージョン6.1
 hold: true
-source-git-commit: 99bb504f8dd5c485bf0d208a85cc3825d186c55f
+source-git-commit: c2edde227b7c2220f21c20e865f5d8291c3b7a62
 workflow-type: tm+mt
-source-wordcount: '1167'
+source-wordcount: '1406'
 ht-degree: 0%
 ---
 
@@ -40,9 +40,12 @@ Samplerでは、より高速で応答性の高いエクスペリエンスを実�
 
 ## 追加日
 
+* &lbrack;3D ビュー&amp;rbrack；組み込みメッシュを再分割して更新する
 * &lbrack;Application&amp;rbrack；最小ハードウェア要件の警告をレポートする新しい方法
 * &lbrack;Captis&rbrack;オプションを追加して、4と8の偏光角度から選択
+* &lbrack;Captis&amp;rbrack；切断されたCaptisデバイスを検出
 * &lbrack;Captis&rbrack; New Captisクイックアクション
+* &lbrack;Content&rbrack; Embroideryスターターアセットとメッシュアセットを更新
 * &lbrack;Export&amp;rbrack；書き出しエラーをユーザーに適切にレポートする
 * &lbrack;Export&rbrack; Unreal エンジン 4の書き出しプリセットを更新（Unreal エンジン 5に名前変更）
 * &amp;lbrack；パフォーマンス&rbrack;ファイルからのアセット作成が非同期になりました
@@ -58,19 +61,27 @@ Samplerでは、より高速で応答性の高いエクスペリエンスを実�
 ## 固定
 
 * &lbrack;3D ビュー&amp;rbrack；直ちにUV オフセットと回転を修正、OpenPBRの標準スケールを除去
+* &lbrack;3D ビュー&rbrack; LinuxでのHydra ビューポートレンダリングの修正
 * &lbrack;3D ビュー&rbrack; ビューポートの削除中にステージの編集が行われないようにして、クラッシュを防止します。
 * &lbrack;3D ビュー&amp;rbrack；表示されているアセットを変更するときに、ディスプレイスメント(Height)情報を適切に削除する
 * &lbrack;3D ビュー&rbrack; メッシュの削除時にドキュメントを正しく更新する
+* &lbrack;Analytics&rbrack; Analytics SDKが初期化に失敗した場合にクラッシュを防止する
 * &lbrack;Application&rbrack;ダイナミックフィルタデバッグ情報の計算時にサーフェスがアクティブなままであることを確認する(&amp;R)
 * &lbrack;Application&rbrack; シーンの終了時にクラッシュを修正
 * &lbrack;Application&rbrack; Asset Databaseサービスのシャットダウン中にアセットを削除する際に発生する可能性のあるクラッシュを修正
-* &lbrack;Application&rbrack; クラッシュを防ぐためにキャッシュデバッグ情報スレッドを安全にする
+* &lbrack;Application&rbrack; Fix Eclair shutdown resource and producer lifetime
+* &lbrack;Application&rbrack; Qtとアプリケーションシャットダウンのパスを強化します。
+* &lbrack;Application&rbrack; RAMとVRAMのセーフティマージンにより、最小仕様を下回る検出を改善します
+* &lbrack;Application&amp;rbrack；保留中のキャッシュ要求が完了するまでバッチレンダラを有効にする
+* &lbrack;Application&rbrack;Substanceフレームワークへの同時アクセスによって発生するクラッシュを防止する
 * &lbrack;Application&rbrack; nodeがアクセス前にnullでないことをテストしてクラッシュを防ぐ
 * &lbrack;Application&amp;rbrack；空のベクトルの最初の要素へのアクセスが原因で発生するクラッシュを防ぐ
 * &lbrack;Application&rbrack; invalidateVisibleIfsのクラッシュを防止する
 * &lbrack;Application&rbrack;データベースサービスの停止中にアセットを作成する際にクラッシュを防止する
 * &amp;lbrack；アプリケーション&amp;rbrack；終了時に競合状態を回避
+* &lbrack;Application&rbrack; クラッシュを防ぐためにキャッシュデバッグ情報スレッドを安全にする
 * &amp;lbrack；アセット&rbrack;リソースが適切にロックされた状態で保護されていることを確認
+* &lbrack;Assets&rbrack;メインスレッドのツリーコレクションモデルを更新する
 * &lbrack;Captis&rbrack; Bug with intensity value in manual mode
 * &lbrack;Captis&rbrack;バックエンドで許可されているサイズより大きいゾーンをユーザーが選択できないようにする
 * &amp;lbrack；チャンネル設定&rbrack; ASMでSpecularColorが二重に発生する
@@ -96,9 +107,14 @@ Samplerでは、より高速で応答性の高いエクスペリエンスを実�
 * &lbrack;クローンスタンプを何かの上に統合すると、レイヤーがクラッシュする&rbrack;
 * &amp;lbrack；レイヤ&rbrack; スタックにジェネレータを直接挿入すると、ツイークとノード名が正しく設定されるようになりました
 * &lbrack;Layers&rbrack; Inserting a generator with Fill correct a pickerにテクスチャが表示されます
+* &lbrack;Layers&amp;rbrack；描画中に塗りのターゲットを変更するとクラッシュが発生しない(&amp;R)
+* &amp;lbrack；レイヤー&rbrack;プロジェクト内のマテリアルを切り替えるときにプロパティパネルを更新
 * &lbrack;Localization&amp;rbrack；中国語の文字セットのコンプライアンスをGBに修正18030
+* &lbrack;物理サイズ&rbrack;物理サイズが無効な場合は物理スケールを無効にする
+* &lbrack;物理サイズ&amp;rbrack；入力中に物理サイズと入力サイズを編集可能にする
 * &lbrack;クローンスタンプにペイントした後に保存時のプロジェクト&rbrack;クラッシュ
 * &lbrack;Project&rbrack;セッション名とプロジェクト名が実際に保存されていることを確認
+* &amp;lbrack；プロジェクト&amp;rbrack；保存中に編集が行われたときに、プロジェクトを変更マークしたままにする(&amp;R)
 * &amp;lbrack；プロジェクト&rbrack;ツリー保存時のクラッシュを防ぐ
 * &lbrack;Project&amp;rbrack；破損したプロジェクトをデータベースから復元すると元に戻る
 * &amp;lbrack；クイックアクション&rbrack; スタックに画像がない場合に画像選択ポップアップを表示
@@ -109,10 +125,13 @@ Samplerでは、より高速で応答性の高いエクスペリエンスを実�
 * &amp;lbrack；レンダリング&rbrack; ASM マテリアルのcombineNormalAndHeightを修正
 * &amp;lbrack；レンダリング&rbrack; Vulkanで表示可能なテクスチャの使用状況を修正
 * &amp;lbrack；レンダリング&amp;rbrack；一意の使用状況の出力が変更されたときにツリーをダーティにマークする
+* &amp;lbrack；レンダリング&rbrack;メッシュの切り替え時にマテリアル値とレンダリング設定を保持
 * &amp;lbrack；レンダリング&amp;rbrack；計算するツリーノードの計算に正しい参照構造を使用
+* &lbrack;Scripting&rbrack; render_parameterでタイリングシーンを適用
 * &lbrack;Scripting&amp;rbrack；書き出し中に問題が発生した場合にストールしない
 * &lbrack;Scripting&rbrack; import_images()が読み込まれたレイヤーを返すことを確認
 * &amp;lbrack；スクリプト&amp;rbrack；画像アセット参照への画像の微調整の設定が失敗する
+* &amp;lbrack；スクリプト&rbrack; Pythonスクリプトエラーをログパネルに表示
 * &lbrack;Scripting&rbrack; get_filters()が動的フィルターを返しません
 * &lbrack;Thumbnail&rbrack;サムネール生成時のクラッシュを修正
 * &lbrack;Thumbnail&rbrack;レイアウト変更時にサムネールジェネレータを再作成
@@ -123,7 +142,9 @@ Samplerでは、より高速で応答性の高いエクスペリエンスを実�
 * &lbrack;UI&amp;rbrack；書き出しのポップアップマージンを修正
 * &lbrack;UI&rbrack;セクションのタイトルサイズを修正
 * &lbrack;UI&amp;rbrack；文字列内の誤りを修正する
+* &lbrack;UI&amp;rbrack；移動するパネルを左側のサブ画面に修正する
 * &lbrack;UI&rbrack; LinuxファイルダイアログでGTKプラグインを使用
+* &lbrack;UI&rbrack;クリックがクイックアクセサーを通過しないようにする
 * &lbrack;UI&amp;rbrack；絵文字を表示する際のクラッシュを防ぐ
 * &lbrack;UI&rbrack; .ssaファイルを「Adobe Substance 3D Samplerアーカイブ」として名前変更（バージョンまたはベータ版を除く）
 * &lbrack;UI&rbrack;マウス使用時にフリッカー可能な減速を復元
