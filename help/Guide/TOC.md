@@ -2,10 +2,11 @@
 user-guide-title: Substance 3D Sampler
 breadcrumb-title: Substance 3D Sampler
 user-guide-description: Substance 3D Sampler
-source-git-commit: 9baddda65ee90de68988da12b39d7fae21280731
+flush-attempt: please work?
+source-git-commit: 35da2f5756b0bb2ec01fb744ec328a15e12f19e1
 workflow-type: tm+mt
-source-wordcount: '653'
-ht-degree: 15%
+source-wordcount: '623'
+ht-degree: 16%
 ---
 
 # Substance 3D Sampler {#using}
@@ -57,7 +58,7 @@ ht-degree: 15%
     + [物理サイズパネル](/help/interface/panels/physical-size-panel.md)
     + [表示されるパラーメーターパネル](/help/interface/panels/exposed-parameters-panel.md)
     + [マテリアルプリセット](/help/interface/panels/material-presets.md)
-    + [シェーダー設定パネル](/help/interface/panels/shader-settings-panel.md)
+    + {hide-from-toc}[シェーダー設定パネル](/help/interface/panels/shader-settings-panel.md)
   + ツールとウィジェット{#tools-and-widgets}
     + [ツールとウィジェットの概要](/help/interface/tools-and-widgets/tools-and-widgets.md)
     + [スライダー](/help/interface/tools-and-widgets/sliders.md)
@@ -113,7 +114,7 @@ ht-degree: 15%
     + [チャネルの生成](/help/filters/tools/channels-generation.md)
     + [チャンネル切り替え](/help/filters/tools/channel-switch.md)
     + [クローンスタンプ](/help/filters/tools/clone-stamp.md)
-    + {hide-from-toc}[コンテンツに応じた塗りつぶし](/help/filters/tools/content-aware-fill.md)
+    + [コンテンツに応じた塗りつぶし](/help/filters/tools/content-aware-fill.md)
     + [切り抜きツール](/help/filters/tools/crop-tool.md)
     + [Delight - AI搭載](/help/filters/tools/delight-ai-powered.md)
     + [AOのHeight](/help/filters/tools/height-to-ao.md)
@@ -127,7 +128,7 @@ ht-degree: 15%
     + [変形](/help/filters/tools/perspective-correction.md)
     + [タイリング](/help/filters/tools/tiling.md)
     + [変形](/help/filters/tools/transform.md)
-    + {hide-from-toc}[ペイントワープ](/help/filters/tools/paint-warp.md)
+    + [ペイントワープ](/help/filters/tools/paint-warp.md)
     + [縦糸](/help/filters/tools/warp.md)
     + [ワープ変形](/help/filters/tools/warp-transform.md)
     + [アップスケール](/help/filters/tools/upscale.md)
@@ -154,7 +155,7 @@ ht-degree: 15%
     + [Dust](/help/filters/wear-and-finish/dust.md)
     + [収縮](/help/filters/wear-and-finish/erode.md)
     + [金属仕上げ](/help/filters/wear-and-finish/metal-finish.md)
-    + {hide-from-toc}[木材の仕上げ](/help/filters/wear-and-finish/wood-finish.md)
+    + [木目仕上げ](/help/filters/wear-and-finish/wood-finish.md)
     + [コケ](/help/filters/wear-and-finish/moss.md)
     + [酸化する](/help/filters/wear-and-finish/oxidate.md)
     + [ペイント](/help/filters/wear-and-finish/paint.md)
@@ -176,9 +177,8 @@ ht-degree: 15%
   + [ビットマップとして使用](/help/features-and-workflows/use-as-bitmap.md)
   + [Adobe Standard Material](/help/features-and-workflows/adobe-standard-material.md)
   + [OpenPBR](/help/features-and-workflows/openpbr.md)
-  + [ビットマップとして使用](/help/features-and-workflows/base-material.md)
-  + [生成ワークフロー](/help/features-and-workflows/generative-workflows.md)
-  + [パフォーマンスモード](/help/features-and-workflows/performance-mode.md)
+  + [ベースマテリアル](/help/features-and-workflows/base-material.md)
+  + {hide-from-toc}[生成ワークフロー](/help/features-and-workflows/generative-workflows.md)
   + 詳細マテリアル{#advanced-materials}
     + [詳細マテリアルを作成](../features-and-workflows/create-advanced-materials/advanced-materials.md)
     + [毛羽立ち](../features-and-workflows/create-advanced-materials/fuzz.md)
@@ -198,46 +198,37 @@ ht-degree: 15%
   + [田島エクスポータープラグイン](/help/pipeline-and-integrations/tajima-exporter-plugin.md)
 + テクニカルサポート{#technical-support}
   + [テクニカルサポートの概要](/help/technical-support/technical-support.md)
-  + {hide-from-toc}[パフォーマンスモード](/help/technical-support/performance-mode.md)
-  + {hide-from-toc}[低仕様モード](/help/technical-support/low-spec-mode.md)
+  + [パフォーマンスモード](/help/technical-support/performance-mode.md)
+  + [低仕様モード](/help/technical-support/low-spec-mode.md)
   + {hide-from-toc}[バグの報告](/help/getting-started/report-a-bug.md)
   + [ログファイルをエクスポートしています](/help/technical-support/exporting-the-log-file.md)
   + 構成{#configuration}
-    + [設定の概要](/help/technical-support/configuration/configuration.md)
     + [インストールパスの取得](/help/technical-support/configuration/retrieving-the-installation-path.md)
     + [更新チェッカー](/help/technical-support/configuration/update-checker.md)
     + [NVIDIAドライバー設定](/help/technical-support/configuration/nvidia-driver-settings.md)
     + [Linuxでの3D キャプチャ設定](/help/technical-support/configuration/3d-capture-set-up-on-linux.md)
-  + 技術的な問題{#technical-issues}
-    + [技術的問題の概要](/help/technical-support/technical-issues/technical-issues.md)
   + データまたはプロジェクトの問題{#data-or-project-issues}
-    + [データまたはプロジェクトの問題の概要](/help/technical-support/technical-issues/data-or-project-issues/data-or-project-issues.md)
     + [Substance 3D SamplerでのSubstance Alchemistプロジェクトの読み込み](/help/technical-support/technical-issues/data-or-project-issues/import-substance-alchemist-projects-in-substance-3d-sampler.md)
   + フィルターの問題{#filter-issues}
-    + [フィルターの問題の概要](/help/technical-support/technical-issues/filter-issues/filter-issues.md)
     + [「画像からマテリアル」と「採光」が表示されない](/help/technical-support/technical-issues/filter-issues/image-to-material-and-delighter-are-missing.md)
     + [画像からマテリアルへのビジュアルアーティファクト](/help/technical-support/technical-issues/filter-issues/image-to-material-visual-artefacts.md)
   + インターフェイスの問題{#interface-issues}
-    + [インターフェイスの問題の概要](/help/technical-support/technical-issues/interface-issues/interface-issues.md)
     + [フォントが正しく表示されない](/help/technical-support/technical-issues/interface-issues/fonts-are-not-displayed-correctly.md)
     + [メインインターフェイスは透過的](/help/technical-support/technical-issues/interface-issues/main-interface-is-transparent.md)
   + パフォーマンスの問題{#performance-issues}
-    + [パフォーマンスの問題の概要](/help/technical-support/technical-issues/performance-issues/performance-issues.md)
     + [カラーピッカーを最初に開くのに時間がかかる](/help/technical-support/technical-issues/performance-issues/color-picker-takes-long-time-to-open-the-first-time.md)
     + [レイヤースタックまたはその他の要素と対話する際にインターフェイスの遅延が発生する](/help/technical-support/technical-issues/performance-issues/interface-lags-when-interacting-with-the-layer-stack-or-other-elements.md)
   + 安定性の問題{#stability-issues}
-    + [安定性の問題の概要](/help/technical-support/technical-issues/stability-issues/stability-issues.md)
     + [マテリアルの書き出し時のクラッシュ](/help/technical-support/technical-issues/stability-issues/crash-when-exporting-a-material.md)
     + [画像をマテリアルまたはハイライトに使用するとクラッシュが発生する](/help/technical-support/technical-issues/stability-issues/crash-when-using-the-image-to-material-or-delighter.md)
   + スタートアップの問題{#startup-issues}
-    + [スタートアップの問題の概要](/help/technical-support/technical-issues/startup-issues/startup-issues.md)
     + [アプリケーションがLinuxで起動しない](/help/technical-support/technical-issues/startup-issues/application-doesn-t-start-on-linux.md)
     + [起動時のクラッシュ – 古いOBSバージョン](/help/technical-support/technical-issues/startup-issues/crash-at-start-up-old-obs-version.md)
 + リリースノート{#release-notes}
   + [リリースノートの概要](/help/release-notes/release-notes.md)
   + [すべての変更](/help/release-notes/all-changes.md)
   + [ベータ版](/help/release-notes/beta-version.md)
-  + {hide-from-toc}[バージョン6.1](/help/release-notes/version-6-1.md)
+  + [バージョン6.1](/help/release-notes/version-6-1.md)
   + [バージョン6.0](/help/release-notes/version-6-0.md)
   + [バージョン5.1](/help/release-notes/version-5-1-substance-3d-sampler.md)
   + [バージョン5.0](/help/release-notes/version-5-0-substance-3d-sampler.md)
