@@ -3,7 +3,7 @@ user-guide-title: Substance 3D Sampler
 breadcrumb-title: Substance 3D Sampler
 user-guide-description: Substance 3D Sampler
 flush-attempt: please work?
-source-git-commit: ed33c51f309bd924c182a5cb6b420b03c0f60f91
+source-git-commit: 35da2f5756b0bb2ec01fb744ec328a15e12f19e1
 workflow-type: tm+mt
 source-wordcount: '623'
 ht-degree: 16%
@@ -114,7 +114,7 @@ ht-degree: 16%
     + [チャネルの生成](/help/filters/tools/channels-generation.md)
     + [チャンネル切り替え](/help/filters/tools/channel-switch.md)
     + [クローンスタンプ](/help/filters/tools/clone-stamp.md)
-    + {hide-from-toc}[コンテンツに応じた塗りつぶし](/help/filters/tools/content-aware-fill.md)
+    + [コンテンツに応じた塗りつぶし](/help/filters/tools/content-aware-fill.md)
     + [切り抜きツール](/help/filters/tools/crop-tool.md)
     + [Delight - AI搭載](/help/filters/tools/delight-ai-powered.md)
     + [AOのHeight](/help/filters/tools/height-to-ao.md)
@@ -128,7 +128,7 @@ ht-degree: 16%
     + [変形](/help/filters/tools/perspective-correction.md)
     + [タイリング](/help/filters/tools/tiling.md)
     + [変形](/help/filters/tools/transform.md)
-    + {hide-from-toc}[ペイントワープ](/help/filters/tools/paint-warp.md)
+    + [ペイントワープ](/help/filters/tools/paint-warp.md)
     + [縦糸](/help/filters/tools/warp.md)
     + [ワープ変形](/help/filters/tools/warp-transform.md)
     + [アップスケール](/help/filters/tools/upscale.md)
