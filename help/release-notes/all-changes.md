@@ -6,9 +6,9 @@ helpx_description: Sampler > Release Notes > All Changes
 title: すべての変更
 user-guide-description: ''
 user-guide-title: ''
-source-git-commit: 275dc218870f111aa99533840a5aea4c3d22f0cf
+source-git-commit: 19e596468a9144ad032ba2a488487fd4582ee5e0
 workflow-type: tm+mt
-source-wordcount: '24964'
+source-wordcount: '26210'
 ht-degree: 0%
 ---
 
@@ -18,16 +18,129 @@ ht-degree: 0%
 
 ## バージョン6
 
+## V6.1リリースノート
+
+*（リリース：2026年12月8日）*
+
+## 追加日
+
+* &lbrack;3D ビュー&amp;rbrack；組み込みメッシュを再分割して更新する
+* &lbrack;Application&amp;rbrack；最小ハードウェア要件の警告をレポートする新しい方法
+* &lbrack;Captis&rbrack;オプションを追加して、4と8の偏光角度から選択
+* &lbrack;Captis&amp;rbrack；切断されたCaptisデバイスを検出
+* &lbrack;Captis&rbrack; New Captisクイックアクション
+* &lbrack;Content&rbrack; Embroideryスターターアセットとメッシュアセットを更新
+* &lbrack;Export&amp;rbrack；書き出しエラーをユーザーに適切にレポートする
+* &lbrack;Export&rbrack; Unreal エンジン 4の書き出しプリセットを更新（Unreal エンジン 5に名前変更）
+* &amp;lbrack；パフォーマンス&rbrack;ファイルからのアセット作成が非同期になりました
+* &lbrack;Performance&rbrack;メインスレッドからワーカースレッドにワークロードを移動します
+* &amp;lbrack；パフォーマンス&amp;rbrack；新しいパフォーマンスモード
+* &lbrack;Project&rbrack;プロジェクトの保存に失敗した場合にユーザーに警告
+* &lbrack;Scripting&rbrack;アセットの新しいgenerate_thumbnailメソッドとリソースの新しいtypeプロパティ
+* &amp;lbrack；スクリプト&rbrack; Pythonモジュールから3Dビュースナップショットをファイルにレンダリング
+* &lbrack;UI&rbrack;ドロップゾーンの任意の場所をクリックすると、ファイルダイアログが開きます
+* &lbrack;UI&rbrack;ツール（イコライズ、切り抜き、タイリング、変形、修復、カラーなど）への左側のナビゲーションバーショートカット
+* &lbrack;UI&rbrack; qt-spectrumをアップグレードして最新のアイコンを取得
+
+## 固定
+
+* &lbrack;3D ビュー&amp;rbrack；直ちにUV オフセットと回転を修正、OpenPBRの標準スケールを除去
+* &lbrack;3D ビュー&rbrack; LinuxでのHydra ビューポートレンダリングの修正
+* &lbrack;3D ビュー&rbrack; ビューポートの削除中にステージの編集が行われないようにして、クラッシュを防止します。
+* &lbrack;3D ビュー&amp;rbrack；表示されているアセットを変更するときに、ディスプレイスメント(Height)情報を適切に削除する
+* &lbrack;3D ビュー&rbrack; メッシュの削除時にドキュメントを正しく更新する
+* &lbrack;Analytics&rbrack; Analytics SDKが初期化に失敗した場合にクラッシュを防止する
+* &lbrack;Application&rbrack;ダイナミックフィルタデバッグ情報の計算時にサーフェスがアクティブなままであることを確認する(&amp;R)
+* &lbrack;Application&rbrack; シーンの終了時にクラッシュを修正
+* &lbrack;Application&rbrack; Asset Databaseサービスのシャットダウン中にアセットを削除する際に発生する可能性のあるクラッシュを修正
+* &lbrack;Application&rbrack; Fix Eclair shutdown resource and producer lifetime
+* &lbrack;Application&rbrack; Qtとアプリケーションシャットダウンのパスを強化します。
+* &lbrack;Application&rbrack; RAMとVRAMのセーフティマージンにより、最小仕様を下回る検出を改善します
+* &lbrack;Application&amp;rbrack；保留中のキャッシュ要求が完了するまでバッチレンダラを有効にする
+* &lbrack;Application&rbrack;Substanceフレームワークへの同時アクセスによって発生するクラッシュを防止する
+* &lbrack;Application&rbrack; nodeがアクセス前にnullでないことをテストしてクラッシュを防ぐ
+* &lbrack;Application&amp;rbrack；空のベクトルの最初の要素へのアクセスが原因で発生するクラッシュを防ぐ
+* &lbrack;Application&rbrack; invalidateVisibleIfsのクラッシュを防止する
+* &lbrack;Application&rbrack;データベースサービスの停止中にアセットを作成する際にクラッシュを防止する
+* &amp;lbrack；アプリケーション&amp;rbrack；終了時に競合状態を回避
+* &lbrack;Application&rbrack; クラッシュを防ぐためにキャッシュデバッグ情報スレッドを安全にする
+* &amp;lbrack；アセット&rbrack;リソースが適切にロックされた状態で保護されていることを確認
+* &lbrack;Assets&rbrack;メインスレッドのツリーコレクションモデルを更新する
+* &lbrack;Captis&rbrack; Bug with intensity value in manual mode
+* &lbrack;Captis&rbrack;バックエンドで許可されているサイズより大きいゾーンをユーザーが選択できないようにする
+* &amp;lbrack；チャンネル設定&rbrack; ASMでSpecularColorが二重に発生する
+* &amp;lbrack；チャンネル設定&amp;rbrack；文字列から作成された使用法のIDを修正
+* &lbrack;Content&rbrack; Atlas Scatterの不透明度の問題
+* &lbrack;Content&rbrack; Embroideryフィルターにメタリック機能がありません
+* &lbrack;Content&rbrack; Fix Perioentation filter
+* &lbrack;Content&rbrack; Fix category of Stylization filter and some fix in resources panel
+* &lbrack;Content&rbrack; Update Fill filter
+* &lbrack;Creative Cloud&rbrack; Creative Cloud内の3Dアセットへのパスを修正
+* &lbrack;エンジン&rbrack;ジョブが取り消されているときにエンジンデータにアクセスするとクラッシュが発生しない
+* &lbrack;Export&amp;rbrack；構造体のツリーがnullでないことを確認するために防御コードを追加します。
+* &lbrack;SBS生成のクラッシュを回避するための書き出し&amp;rbrack；防御コード
+* &lbrack;Export&rbrack;カスタム使用状況がエンジンで認識されている場合でも、出力を有効にする
+* &amp;lbrack；書き出し&amp;rbrack；書き出しプリセットを修正
+* &lbrack;Export&rbrack; 法線マップがUSDでRAWとして書き出される
+* &lbrack;Export&rbrack;プリセットを使用して書き出す場合に、使用法の代わりに出力ラベルを使用する
+* &lbrack;表示されるパラメーター&rbrack;ダイナミックフィルターの表示されるパラメーターを修正
+* &lbrack;表示されるパラメーター&amp;rbrack；名前の変更時に表示されるパラメーターの更新を修正
+* &lbrack;Filters&amp;rbrack；各プラットフォームのすべての実行で、動的フィルターのツィーク識別子が同一であることを確認
+* &amp;lbrack；フィルター&rbrack;サポートされていない使用状況を自動タイリングマップ選択で非表示
+* &amp;lbrack；画層&amp;rbrack；画層の表示設定を変更すると、常に構造が再作成されます。
+* &lbrack;クローンスタンプを何かの上に統合すると、レイヤーがクラッシュする&rbrack;
+* &amp;lbrack；レイヤ&rbrack; スタックにジェネレータを直接挿入すると、ツイークとノード名が正しく設定されるようになりました
+* &lbrack;Layers&rbrack; Inserting a generator with Fill correct a pickerにテクスチャが表示されます
+* &lbrack;Layers&amp;rbrack；描画中に塗りのターゲットを変更するとクラッシュが発生しない(&amp;R)
+* &amp;lbrack；レイヤー&rbrack;プロジェクト内のマテリアルを切り替えるときにプロパティパネルを更新
+* &lbrack;Localization&amp;rbrack；中国語の文字セットのコンプライアンスをGBに修正18030
+* &lbrack;物理サイズ&rbrack;物理サイズが無効な場合は物理スケールを無効にする
+* &lbrack;物理サイズ&amp;rbrack；入力中に物理サイズと入力サイズを編集可能にする
+* &lbrack;クローンスタンプにペイントした後に保存時のプロジェクト&rbrack;クラッシュ
+* &lbrack;Project&rbrack;セッション名とプロジェクト名が実際に保存されていることを確認
+* &amp;lbrack；プロジェクト&amp;rbrack；保存中に編集が行われたときに、プロジェクトを変更マークしたままにする(&amp;R)
+* &amp;lbrack；プロジェクト&rbrack;ツリー保存時のクラッシュを防ぐ
+* &lbrack;Project&amp;rbrack；破損したプロジェクトをデータベースから復元すると元に戻る
+* &amp;lbrack；クイックアクション&rbrack; スタックに画像がない場合に画像選択ポップアップを表示
+* &amp;lbrack；クイックアクション&amp;rbrack；クイックアクションの問題を修正；クイックアクションをキャンセルしてもクイックスタートが閉じられない
+* &amp;lbrack；クイックアクション&amp;rbrack；読み込みテクスチャで、一部のチャンネルを有効にするかどうかを確認する
+* &amp;lbrack；クイックアクション&rbrack;クイックアクションの読み込みに失敗した場合のクラッシュを防ぐ
+* &amp;lbrack；クイックアクション&rbrack;クイックアクションコンテンツを更新
+* &amp;lbrack；レンダリング&rbrack; ASM マテリアルのcombineNormalAndHeightを修正
+* &amp;lbrack；レンダリング&rbrack; Vulkanで表示可能なテクスチャの使用状況を修正
+* &amp;lbrack；レンダリング&amp;rbrack；一意の使用状況の出力が変更されたときにツリーをダーティにマークする
+* &amp;lbrack；レンダリング&rbrack;メッシュの切り替え時にマテリアル値とレンダリング設定を保持
+* &amp;lbrack；レンダリング&amp;rbrack；計算するツリーノードの計算に正しい参照構造を使用
+* &lbrack;Scripting&rbrack; render_parameterでタイリングシーンを適用
+* &lbrack;Scripting&amp;rbrack；書き出し中に問題が発生した場合にストールしない
+* &lbrack;Scripting&rbrack; import_images()が読み込まれたレイヤーを返すことを確認
+* &amp;lbrack；スクリプト&amp;rbrack；画像アセット参照への画像の微調整の設定が失敗する
+* &amp;lbrack；スクリプト&rbrack; Pythonスクリプトエラーをログパネルに表示
+* &lbrack;Scripting&rbrack; get_filters()が動的フィルターを返しません
+* &lbrack;Thumbnail&rbrack;サムネール生成時のクラッシュを修正
+* &lbrack;Thumbnail&rbrack;レイアウト変更時にサムネールジェネレータを再作成
+* &lbrack;UI&rbrack;アセットを変更すると、Heightスケールがスライダーの最大値に設定されることがある
+* &lbrack;UI&rbrack;テクスチャの描画は、テクスチャピッカーをリアルタイムで更新します。
+* &lbrack;UI&amp;rbrack；最大化されていない状態でフルスクリーンモードに入ると、ウィンドウ全体が塗りつぶされるようになりました。
+* &lbrack;UI&rbrack; Substanceマガジンへの壊れたリンクを修正
+* &lbrack;UI&amp;rbrack；書き出しのポップアップマージンを修正
+* &lbrack;UI&rbrack;セクションのタイトルサイズを修正
+* &lbrack;UI&amp;rbrack；文字列内の誤りを修正する
+* &lbrack;UI&amp;rbrack；移動するパネルを左側のサブ画面に修正する
+* &lbrack;UI&rbrack; LinuxファイルダイアログでGTKプラグインを使用
+* &lbrack;UI&rbrack;クリックがクイックアクセサーを通過しないようにする
+* &lbrack;UI&amp;rbrack；絵文字を表示する際のクラッシュを防ぐ
+* &lbrack;UI&rbrack; .ssaファイルを「Adobe Substance 3D Samplerアーカイブ」として名前変更（バージョンまたはベータ版を除く）
+* &lbrack;UI&rbrack;マウス使用時にフリッカー可能な減速を復元
+* &lbrack;UI&rbrack; 「新規マテリアルの作成」ダイアログの小さな修正
+
 ### **6.0.4**
 
 *（リリース：2026年9月24日）*
 
-**変更日**
-[エンジン] Substance engineを9.6.1に更新する
+**変更**&lbrack;エンジン&rbrack; Substance engineを9.6.1に更新
 
-**固定**
-エンボスマスクに画像を追加するときに[レイヤー]クラッシュ
-[セキュリティ]の一般的な修正
+**修正済み**&amp;lbrack；レイヤー&rbrack; エンボスマスクに画像を追加する際のクラッシュ&amp;lbrack；セキュリティ&amp;rbrack；一般修正
 
 ### **6.0.3**
 
@@ -35,7 +148,7 @@ ht-degree: 0%
 
 **修正済み：**
 
-[レンダリング]障害のあるNVIDIAドライバーの一時的な回避策を元に戻します
+&amp;lbrack；レンダリング&amp;rbrack；障害のあるNVIDIAドライバーの一時的な回避策を元に戻す
 
 ### **6.0.2**
 
@@ -118,7 +231,7 @@ ht-degree: 0%
 * &lbrack;Performance&amp;rbrack；開いたセクションでのみツィークをロード
 * &lbrack;Preferences&amp;rbrack；環境設定キャッシュパスが以前の値にリセットされるクリア
 * &lbrack;Rendering&rbrack; Memory leak when using Path Tracer
-* &amp;lbrack；レンダリング&rbrack;テクスチャがVulkanからアクセスされている間に削除されないようにする
+* &amp;lbrack；レンダリング&rbrack; Vulkanがアクセス中のテクスチャを削除しない
 * &amp;lbrack；レンダリング&rbrack;テクスチャ回転が0-1から0-360に変換されませんでした
 * &lbrack;Scripting&rbrack; Pythonドキュメントから存在しないクラスを削除する
 * &lbrack;Scripting&rbrack; selectedAssetは、選択されたアセットがない場合はNoneを返します
@@ -314,7 +427,7 @@ ht-degree: 0%
 * &lbrack;UI&rbrack; [視点]パラメータの[既定値にリセット]ボタンが機能しない
 * &lbrack;UI&rbrack;デフォルト値にリセットボタンのオーバーラップ
 * &lbrack;UI&rbrack;パネルがドッキング解除されていると、一部のボタンがクリックできない
-* &lbrack;UI&rbrack;テクスチャタイリングVパラメータがビューア設定と3Dビューで部分的に非表示になる
+* &lbrack;UI&rbrack; テクスチャのタイリングVパラメータの一部がビューアの設定と3D ビューに非表示になる
 
 **削除済み：**
 
@@ -388,19 +501,19 @@ ht-degree: 0%
 
 **修正済み：**
 
-* &lbrack;2D View&rbrack;球面投影法がオフの場合、露光量スライダーは効果がありません
-* &lbrack;2D View&rbrack;テクスチャの外側をペイントすると、ストロークが途切れる(&amp;r)
-* &lbrack;2Dビュー&amp;rbrack；露出ボタンにツールチップがありません。
-* &lbrack;2Dビュー&amp;rbrack；正方形でないイメージの側面のズームがマウスに従わない
+* &lbrack;2D ビュー&amp;rbrack；露光量がオフの場合、球面投影法量スライダーは効果がありません
+* &lbrack;2D ビュー&rbrack; テクスチャの外側にペイントすると、ストロークが途切れる(&amp;r)
+* &lbrack;2D ビュー&rbrack; 「露光量」ボタンにツールヒントがありません。
+* &lbrack;2D ビュー&amp;rbrack；正方形でないイメージの側面のズームがマウスに従わない
 * &lbrack;3D キャプチャ&rbrack; 3D キャプチャがWindows 11 24H2で機能しない
 * &lbrack;メッシュ再構築段階でSamplerを終了した場合の3D キャプチャ&rbrack; クラッシュ
-* &lbrack;3Dビュー&amp;rbrack；計算時間が0ミリ秒と表示される場合がある
-* &lbrack;3Dビュー&amp;rbrack；直交投影からパース投影に変更すると、ビューポートがグレーになる
-* &amp;lbrack；アプリケーション&rbrack; GPU機能をチェックすると起動時にクラッシュする
-* &lbrack;Application&rbrack;インストール中にクラッシュする
-* &amp;lbrack；メタデータフィールドを右クリックすると、終了時にアプリケーション&amp;rbrack；がクラッシュする
-* &amp;lbrack；オペレーティングシステムのファイルエクスプローラーからSBSARを開くと、アプリケーション&amp;rbrack；環境ライトが消える
-* &lbrack;Application&rbrack; Samplerの実行中に.sbsarを開くと、「テクスチャ分割」設定が変更される
+* &lbrack;3D ビュー&rbrack;コンピューティング時間が0ミリ秒と表示される場合がある
+* &lbrack;3D ビュー&rbrack;投影を正投影から遠近法に変更すると、ビューポートがグレーになる
+* &lbrack;GPU機能を確認する際の起動時のアプリケーション&rbrack; クラッシュ
+* &lbrack;Application&rbrack;インストール中のクラッシュ
+* メタデータフィールドを右クリックした後に終了すると、&lbrack;Application&rbrack; クラッシュが発生します。
+* &amp;lbrack；オペレーティングシステムのファイルエクスプローラーからSBSARを開くと、Application&rbrack; 環境光が見つからない
+* &lbrack;Application&rbrack; Samplerの実行中に.sbsarを開くと、テクスチャタイリングの設定が変わる
 * &lbrack;Captis&amp;rbrack；一部のメタデータがキャプチャステップ間で転送されない可能性があります
 * &lbrack;Captis&amp;rbrack；作成されたアセットの名前がメタデータフィールドに入力されたものではありません
 * &lbrack;Content&rbrack;サンプルプロジェクトはフィルターの更新を求められますが、すでに最新の状態です
@@ -570,11 +683,11 @@ ht-degree: 0%
 * &amp;lbrack；フィルター&rbrack; レイヤースタックにエンボスを追加すると、クラッシュが発生する可能性があります
 * &lbrack;32 bit画像を使用している場合のフィルター&rbrack;コンテンツに応じた塗りつぶしのクラッシュ
 * &amp;lbrack；フィルター&rbrack; エンボス：下のレイヤーの不透明度が完全にオーバーライドされていない
-* &lbrack;Filters&rbrack; Fill: DesignerとPainterで描画モードが機能しない
-* &amp;lbrack；フィルター&amp;rbrack；刺繍：自動カラー選択が壊れています
+* &lbrack;Filters&rbrack; Fill: ブレンドモードがDesignerおよびPainterで機能しない
+* &amp;lbrack；フィルター&rbrack;カラー選択：自動刺繍が壊れています
 * &lbrack;Preferences&rbrack; 3D キャプチャキャッシュにサポートされていないパスを設定できないようにする
 * &lbrack;Preferences&rbrack; The Normal Format preference does not work
-* &lbrack;Scripting&rbrack; Asset.export_materialのchannelsパラメータでは、大文字と小文字が区別されます
+* &lbrack;Scripting&rbrack; Asset.export_channelのマテリアルでは、大文字と小文字が区別されます
 
 ### **4.3.2エンパナーダ**
 
@@ -590,11 +703,11 @@ ht-degree: 0%
 
 **修正済み：**
 
-* &lbrack;3D キャプチャ&rbrack;マスクのバッチ生成中に画像ファイルにアクセスできなくなるとクラッシュする
-* &lbrack;Export&amp;rbrack；切り抜きまたは入力ポリシーレイヤーに対する相対を使用してマテリアルを書き出すと、無効な結果が生じる
-* &amp;lbrack；レイヤー&rbrack;レイヤースタックのレンダリング中にクラッシュすることがある
+* マスクのバッチ生成中に画像ファイルにアクセスできなくなった場合の&lbrack;3D キャプチャ&rbrack; クラッシュ
+* &lbrack;Export&amp;rbrack；切り抜きまたは入力ポリシーレイヤーを基準にした相対マテリアルを書き出すと、無効な結果が生じる
+* &amp;lbrack；画層&rbrack;レイヤースタックをレンダリングする際のクラッシュ
 * &lbrack;Filters&rbrack;Embroidery - MacOSでマテリアル入力を使用する際の問題を修正
-* &amp;lbrack；フィルター&rbrack;スタイル化 – テクスチャジェネレーターのサポート
+* &amp;lbrack；フィルター&rbrack;スタイル化 – サポートテクスチャジェネレーター
 * &lbrack;Filters&rbrack; Pattern – パラメータ名を修正
 * &lbrack;Localization&rbrack; &quot;名前を付けて保存…&quot; ハードウェア情報ウィンドウのヘルプメニューがローカライズされていない
 
@@ -604,7 +717,7 @@ ht-degree: 0%
 
 **追加済み**
 
-* &amp;lbrack；アセット&amp;rbrack；新しいアセットタイプ：テクスチャジェネレータ
+* &lbrack;Assets&amp;rbrack；新しいアセットタイプ：テクスチャジェネレータ
 * &amp;lbrack；アセット&rbrack;スターターアセットに含まれる新しいマテリアル
 * &lbrack;Assets&rbrack;プロパティパネルの画像パラメーター用の新しいアセットピッカー
 * &lbrack;Assets&rbrack;アセットパネルからプロパティパネルの画像ピッカーに、テクスチャジェネレーターをドラッグ&amp;ドロップ
@@ -634,21 +747,21 @@ ht-degree: 0%
 * &lbrack;Application&amp;rbrack；古いアセットの表示方法を改善
 * &lbrack;Scripting&amp;rbrack；新しいasset.documentResolution()およびasset.setDocumentResolution()関数
 * &amp;lbrack；スクリプト&amp;rbrack；新しいselect_asset()関数
-* &lbrack;Scripting&rbrack; Python API for Texture Generators
+* &amp;lbrack；スクリプト&rbrack; テクスチャジェネレータ用Python API
 * &lbrack;Scripting&rbrack; get_project_assets()が3Dオブジェクトを返すようになりました
 * &lbrack;UI&rbrack;アセットのサムネールサイズはアセットパネルで変更可能
 * &lbrack;UI&amp;rbrack；更新されたビューポート表示アイコン
 
 **修正済み：**
 
-* &lbrack;2D View&rbrack;マウスホイールによるズームが244%でブロックされる
-* &amp;lbrack；アプリケーション&rbrack;グラフィックAPIの初期化時に起動時にクラッシュする
-* &lbrack;Application&rbrack;プロジェクト名に#文字が含まれているとクラッシュする
-* &lbrack;Application&amp;rbrack；古いプロジェクトを開くとクラッシュする可能性がある
-* &lbrack;Application&amp;rbrack；現在のプロジェクトを再度開くと、クラッシュする可能性があります
+* &lbrack;2D ビュー&rbrack;マウスホイールによるズームが244%でブロックされる
+* &lbrack;Application&rbrack;グラフィックAPIの初期化時の開始時のクラッシュ
+* プロジェクト名に#が含まれている場合に&lbrack;Application&rbrack; クラッシュ
+* &lbrack;Application&amp;rbrack；古いプロジェクトを開く際に起こりうるクラッシュ
+* &lbrack;Application&amp;rbrack；現在のプロジェクトを再度開くと、クラッシュが発生する可能性があります
 * &lbrack;Application&amp;rbrack；一部のプロジェクト変更が登録されず、保存されていない場合にプロジェクトを閉じると警告なしに失われます
 * &lbrack;Export&rbrack; .sbs/.sbsar同じ名前のファイルを複数使用した場合の書き出しに関する問題
-* &lbrack;Export&amp;rbrack；書き出したグレースケールイメージの.sbs/.sbsarファイルのカラースペースが正しくありません
+* &lbrack;Export&amp;rbrack；書き出したグレースケールイメージ .sbs/.sbsar ファイルのカラースペースが正しくありません
 * &amp;lbrack；フィルター&amp;rbrack；不透明度ブレンドの動作の問題
 * &lbrack;Layers&rbrack; .svgファイルが正しい解像度でレンダリングされないことがある
 * &lbrack;Performance&rbrack;ディスクに保存する必要がないプロジェクトもあります
@@ -692,7 +805,7 @@ ht-degree: 0%
 * &amp;lbrack；レイヤー&amp;rbrack；一部の出力は、チャンネル設定パネルで使用を強制しない限り、入力に接続されません
 * &lbrack;物理サイズ&amp;rbrack；参照レイヤードロップダウンが誤ってリセットされることがある
 * &lbrack;UI&rbrack;テンプレート情報の読み込みアイコンの更新が必要
-* &lbrack;UI&rbrack;ビューポートのショートカットヒントは、ビューポートのレイアウトが変わるたびに表示されます
+* &lbrack;UI&rbrack;ビューポートレイアウトが変わるたびにビューポートショートカットヒントが表示される
 
 ### **4.2.1どら焼き**
 
@@ -700,33 +813,33 @@ ht-degree: 0%
 
 **追加：**
 
-* &lbrack;Content&rbrack; Image to Material – 法線マップのマイクロディテール生成を改善
-* &lbrack;Content&rbrack; Image to Material – 新しい描画強度パラメータ
+* &lbrack;Content&rbrack; Image to Image - 法線マップのマイクロディテール生成を改善します。
+* &amp;lbrack；コンテンツ&rbrack;イメージからマテリアル – 新しい採光強度パラメータ
 * &lbrack;Layers&amp;rbrack；画像は画像読み込みレイヤーに追加できます
 * &amp;lbrack；レイヤー&amp;rbrack；画像は画像読み込みレイヤーで削除可能
 * &lbrack;Layers&amp;rbrack；無効なレイヤを削除できるようになりました
-* &lbrack;2Dビュー&rbrack;チャンネルを切り替えるためのShift+Cショートカット
+* &lbrack;2D ビュー&rbrack; Shift+C ショートカットをクリックしてチャンネルを切り替え
 * &lbrack;3D キャプチャ&amp;rbrack；読み込む画像が20枚に満たない場合にトースト警告を表示
-* &lbrack;Application&amp;rbrack；初期設定のマテリアルテクスチャタイリング値を設定する新しい環境設定
+* &lbrack;Application&amp;rbrack；デフォルトのテクスチャタイリング値を設定する新しい環境設定
 * &lbrack;Onboarding&amp;rbrack；画像からマテリアル(AI)およびアップスケール用の更新されたチュートリアルUI
 * &lbrack;Scripting&rbrack; data API: Capture3dStateがalignedに設定されていると、DatasetInfoにより多くの3D キャプチャが含まれます
-* &lbrack;Scripting&rbrack;create_asset()への新しいselect_asset引数。 新しい関数： wait_for_computation()およびclear_render_cache()
+* &lbrack;Scripting&rbrack;create_asset()への新しいselect_asset引数。 新しい関数： wait_for_計算()およびclear_render_cache()
 
 **修正済み：**
 
-* &amp;lbrack；レイヤー&amp;rbrack；切り抜き領域が非常に小さいときにクラッシュする
-* &amp;lbrack；レイヤー&amp;rbrack；切り抜きフィルターを追加または微調整するとクラッシュする
-* &amp;lbrack；レイヤー&amp;rbrack；切り抜き領域を正方形にすると、マテリアルの出力解像度が正しくない
+* &amp;lbrack；切り抜き範囲が非常に小さい場合のレイヤー&rbrack;クラッシュ
+* &amp;lbrack；切り抜きフィルターを追加または微調整する際のレイヤー&rbrack; クラッシュ
+* &amp;lbrack；レイヤー&amp;rbrack；切り抜き範囲を正方形にすると、マテリアルの出力解像度が正しくない
 * &lbrack;Layers&amp;rbrack；複数のレイヤーが無効になっていると、出力が消えることがある
-* &lbrack;Layers&rbrack;レンダーキャッシュが、Image to Material(AI)およびUpscaleフィルターで正しく無効にならない場合がある
+* &lbrack;Layers&rbrack;レンダーキャッシュが、Image to Image (AI)およびUpscaleフィルターで正しく無効にならない場合がある
 * &lbrack;Layers&amp;rbrack；警告ポップアップで「このメッセージを再度表示しない」を選択した場合に、アップスケールフィルターを追加できない
 * &amp;lbrack；レイヤー&amp;rbrack；一度変更すると、刺繍フィルターの画像を復元できません
-* &amp;lbrack；書き出し&amp;rbrack；法線フォーマットの変更時に書き出された法線マップ解像度が変更される
+* &amp;lbrack；書き出し&amp;rbrack；通常フォーマットを変更すると、書き出す法線マップの解像度が変わる
 * &lbrack;Export&amp;rbrack；環境を書き出すときに「\_environment」ファイル名サフィックスを削除する
-* &lbrack;Export&rbrack;レイヤースタックにワープ変形レイヤーがある場合、.sbsarファイルを書き出すことができません
-* &lbrack;2D View&rbrack; 「画面に合わせる」が、解像度の変更時に機能しない
+* &lbrack;Export&rbrack; レイヤースタックにワープ変形レイヤーがある場合、.sbsar ファイルを書き出すことができません
+* &lbrack;2D ビュー&rbrack; 「画面に合わせる」が、解像度の変更時に機能しない
 * &lbrack;Application&amp;rbrack；計算中にアプリケーションウィンドウを閉じた後でも、アプリケーションプロセスが実行中である可能性があります
-* &lbrack;Application&amp;rbrack；終了時にクラッシュする
+* &lbrack;Application&rbrack; クラッシュ at exit
 * &amp;lbrack；アプリケーション&rbrack; GPUアクセラレーションニューラルネットワークの切り替え時にレンダーキャッシュを無効にする
 * &lbrack;Scripting&rbrack;プラグインに既存のパネル名を付けると、予期しない動作が発生する
 * &lbrack;UI&rbrack;ツールチップ付きの項目をクリックすると、再起動するまでツールチップが表示されなくなります。
@@ -739,57 +852,57 @@ ht-degree: 0%
 
 **追加：**
 
-* &lbrack;Content&rbrack; Image to Material(AI)とDelighterフィルターを大幅に改善
+* &lbrack;Content&rbrack; Image to Delighter(AI)フィルターとDelighterフィルターを大幅に改善
 * &lbrack;Content&rbrack; New Upscale filter
 * &lbrack;Content&amp;rbrack；切り抜きフィルターにダイナミック出力解像度が追加されました。
-* &amp;lbrack；マテリアル作成テンプレート&rbrack;ドキュメントサイズ設定を追加。
-* &amp;lbrack；マテリアル作成テンプレート&amp;rbrack；新しい「切り抜きを追加」トグルボタン。
+* &lbrack;マテリアル作成テンプレート&rbrack;ドキュメントサイズ設定を追加します。
+* &lbrack;マテリアル作成テンプレート&amp;rbrack；新しい「切り抜きを追加」トグルボタン。
 * &lbrack;マテリアル作成テンプレート&amp;rbrack；新規「マテリアルをアップスケール」トグル
-* &amp;lbrack；マテリアル作成テンプレート&amp;rbrack；読み込まれたイメージサイズを表示
-* &amp;lbrack；マテリアル作成テンプレート&amp;rbrack；読み込まれた画像が使用できない場合にフィードバックを提供
-* &amp;lbrack；マテリアル作成テンプレート&amp;rbrack；画像サイズに一貫性がない場合に警告
-* &amp;lbrack；マテリアル作成テンプレート&amp;rbrack；新しい警告とツールチップ
-* &lbrack;Layers&rbrack;レイヤスタックのレイヤの解像度を表示します。
+* &lbrack;マテリアル作成テンプレート&amp;rbrack；読み込まれたイメージサイズを表示
+* &lbrack;マテリアル作成テンプレート&amp;rbrack；読み込んだ画像が使用できない場合にフィードバックを提供
+* &lbrack;マテリアル作成テンプレート&amp;rbrack；画像サイズに一貫性がない場合に警告
+* &lbrack;マテリアル作成テンプレート&amp;rbrack；新しい警告とツールチップ
+* &lbrack;Layers&rbrack; レイヤースタックにレイヤの解像度を表示する
 * &lbrack;Layers&rbrack; Layer compute resolutionがDocument sizeまたはInput sizeに設定できるようになりました。
-* &amp;lbrack；レイヤー&rbrack;レイヤースタックのレイヤー解像度を表示
+* &amp;lbrack；レイヤー&rbrack; レイヤースタックにレイヤー解像度を表示
 * &lbrack;Layers&rbrack;レイヤ解像度ポリシーをDocumentまたはLayer Inputに切り替える（該当する場合）
 * &lbrack;Layers&rbrack;アップスケールフィルターが手動で追加されたときにユーザーに警告し、いくつかのドキュメントを提供する
 * &lbrack;Layers&amp;rbrack；線形アップスケールを行う際にユーザーに警告し、代わりにアップスケールフィルターの使用を提案します
-* &lbrack;Layers&rbrack; Computing an Image to Material (AI) layerは、レイヤースタックを微調整する際のレンダリング時間を短縮するために、より迅速にキャンセルできるようになりました。
-* &lbrack;Layers&rbrack; Computing an Upscale layerを高速にキャンセルして、レイヤースタックを微調整するときのレンダリング時間を短縮できるようになりました
+* &lbrack;Layers&rbrack; Computing an Image to Image (AI) layerは、レイヤースタックを微調整する際のレンダリング時間を短縮するために、より迅速にキャンセルできるようになりました。
+* &lbrack;Layers&rbrack; レイヤースタックを微調整する際のレンダリング時間を短縮するために、アップスケールレイヤーの計算をより迅速にキャンセルできるようになりました
 * &amp;lbrack；書き出し&amp;rbrack；書き出したテクスチャの解像度を上書きします
 * &amp;lbrack；書き出し&rbrack;リストを書き出すチャンネルがソートされました
 * &amp;lbrack；書き出し&amp;rbrack；書き出すチャンネルリストにチャンネル解像度を表示する
 * &lbrack;Application&rbrack; GPUアクセラレーションニューラルネットワークを有効または無効にする新しい環境設定
 * &lbrack;UI&amp;rbrack；改善された解像度ドロップダウン
-* &lbrack;UI&rbrack;メッシュの変形、メッシュの後処理、織り込みフィルターの新しいアイコン
+* &lbrack;UI&rbrack; 変形、メッシュポストプロセス、ウィーブフィルター用の新しいアイコン
 * &lbrack;UI&rbrack; 「共有」パネルを「書き出し」に名前変更
 * &amp;lbrack；スクリプト&amp;rbrack；書き出しAPIへのレイヤー出力解像度サポートの追加
 * &lbrack;Scripting&amp;rbrack；画像の読み込みAPIに切り抜き、アップスケール、ドキュメントサイズを追加
 * &amp;lbrack；オンボーディング&amp;rbrack；新規チュートリアル
 * &lbrack;Onboarding&rbrack; Update Welcome and What&#39;s New screens content
-* &lbrack;Engine&rbrack; Substance engineをバージョン9.0.1にアップデート
+* &lbrack;エンジン&rbrack; Substance engineをバージョン9.0.1にアップデート
 
 **修正済み：**
 
-* &lbrack;3D キャプチャ&rbrack; [位置合わせ]設定パラメータの[精度]オプションの名前付けを改善する
-* &lbrack;Application&rbrack; 16次元の非倍数の画像を読み込むと、クラッシュする場合があります
-* &lbrack;Application&rbrack;プロジェクトパネルでアセットを複製するとクラッシュする
-* &lbrack;Application&rbrack;プロジェクトパネルでアセットを切り替えるとクラッシュする
+* &lbrack;3D キャプチャ&rbrack; アラインメント設定パラメーターの精度オプションの名前付けを改善する
+* &lbrack;Application&rbrack; 16次元の非倍数を含む画像を読み込むと、クラッシュが発生する可能性があります
+* &amp;lbrack；プロジェクトパネルでアセットを複製する際のアプリケーション&rbrack; クラッシュ
+* プロジェクトパネルでアセットを切り替えるときの&lbrack;Application&rbrack; クラッシュ
 * &amp;lbrack；コンテンツ&rbrack;Snowフィルターのカスタムマスクのペイントが正しく機能しない
-* &amp;lbrack；公開パラメータ&amp;rbrack；公開パラメータの変更は、マテリアルの切り替え時に失われる可能性があります
-* &amp;lbrack；相互運用性&amp;rbrack；書き出しパネルからマテリアルを送信すると、クラッシュする可能性があります
-* &lbrack;Layers&rbrack; Content-Aware Fillは、単一の画像入力からマテリアル入力に切り替えると計算を停止します
-* &amp;lbrack；マテリアルを含む環境ライトを複製するとレイヤー&amp;rbrack；がクラッシュする
+* &lbrack;表示されるパラメーター&rbrack; マテリアルの切り替え時に表示されるパラメーターの変更内容が失われることがある
+* &amp;lbrack；相互運用性&amp;rbrack；書き出しパネルからマテリアルを送信すると、クラッシュが発生する可能性があります
+* &lbrack;Layers&rbrack; Content-Aware Fillは、1つの画像入力からマテリアル入力に切り替えると計算を停止します
+* &lbrack;マテリアルを含む環境光を複製した後のレイヤー&rbrack; クラッシュ
 * &lbrack;Layers&rbrack; Image import layerは、イメージファイルの名前が変更されると、プロパティパネルに間違ったイメージ名が表示されます。
 * &lbrack;Layers&amp;rbrack；非アクティブなレイヤーに編集ボックスが表示される場合がある
 * &amp;lbrack；レイヤー&amp;rbrack；画像の読み込みレイヤーで、画像の出力方法を変更しても機能しない場合がある
 * &lbrack;Layers&rbrack; Creation Templateウィンドウのタイプミス(&amp;R)
-* &lbrack;UI&rbrack; 3Dビューポートオンボーディングツールチップにフォーカスの問題があります
+* &lbrack;UI&rbrack; 3D ビューポートオンボーディングツールチップにフォーカスの問題があります
 * &lbrack;UI&rbrack;ファイル名が長すぎると、イメージ名がオーバーフローする可能性があります
 * &lbrack;UI&amp;rbrack；消しゴム使用時の小さなブラシツールバーレイアウトの問題
 * &lbrack;UI&amp;rbrack；一部の言語では、ビューアの設定パネルで文字列が切り捨てられる
-* &lbrack;UI&rbrack;ビューポートツールチップポップアップが表示されているときに[スペース]を押すと、新しいプロジェクトが作成されます
+* &lbrack;UI&rbrack; ビューポートツールヒントポップアップが表示されているときに「space」を押すと、新しいプロジェクトが作成される
 
 ### **4.1.2カノーリ**
 
@@ -797,7 +910,7 @@ ht-degree: 0%
 
 **修正済み：**
 
-* &lbrack;Layers&rbrack; Substanceマテリアルやフィルターを微調整するとメモリリークが発生し、クラッシュする(&amp;L)
+* &lbrack;Layers&rbrack; マテリアルとフィルターを調整するとクラッシュが発生し、メモリリークが発生する(&amp;R)
 
 ### **4.1.1カノーリ**
 
@@ -805,7 +918,7 @@ ht-degree: 0%
 
 **追加済み**
 
-* &lbrack;Engine&rbrack; Substance engineをバージョン9.0にアップデート
+* &lbrack;エンジン&rbrack; Substance engineをバージョン9.0にアップデート
 * &amp;lbrack；相互運用性&rbrack; 3DオブジェクトをStagerおよびPainterに送信
 
 **修正済み：**
@@ -835,10 +948,10 @@ ht-degree: 0%
 * &lbrack;表示されるパラメーター&rbrack;ランダムシードが、書き出された.sbs/.sbsarファイルで機能しない
 * &lbrack;Layers&rbrack; Content-Aware Fillを2回目に追加するとクラッシュが発生することがある
 * &amp;lbrack；画層&rbrack;レイヤースタック計算時のクラッシュ
-* &lbrack;Layers&rbrack; Image to Material(AI)ディスクキャッシュが機能しない
-* &amp;lbrack；レイヤー&rbrack;レイヤーを微調整するとクラッシュする可能性がある
+* &lbrack;Layers&rbrack; Image to Disk(AI)マテリアルキャッシュが機能しない
+* &amp;lbrack；レイヤー&rbrack;レイヤーを微調整する際に起こりうるクラッシュ
 * &lbrack;Performance&rbrack; Memory leaks
-* &amp;lbrack；プロジェクトを保存するとクラッシュする(&amp;R)
+* &amp;lbrack；プロジェクト保存時のプロジェクト&rbrack; クラッシュ
 * &amp;lbrack；プロジェクト&amp;rbrack；同じプロジェクトを1行に2回読み込むと、アセットが重複する
 * &lbrack;UI&rbrack;アイコンのみが付いた丸みを帯びたボタンが正しくレンダリングされない
 
@@ -875,8 +988,8 @@ ht-degree: 0%
 * &lbrack;Layers&amp;rbrack；刺繍の不透明度チャンネルは完全に白にすることができます。
 * &lbrack;Localization&amp;rbrack；中国語がLinuxのデフォルトで表示される場合がある
 * &amp;lbrack；パフォーマンス&rbrack;アセットからレイヤーを削除する際のメモリの問題を修正
-* &amp;lbrack；プロジェクト&amp;rbrack；保存時にクラッシュする可能性がある
-* &lbrack;UI&rbrack;バージョンのメニューボタンの欠落したスペースを追加
+* &amp;lbrack；プロジェクト&amp;rbrack；保存時に考えられるクラッシュ
+* &lbrack;UI&rbrack;バージョンのメニューボタンに見つからない間隔を追加
 * &lbrack;UI&rbrack;キャンセルボタンが正しく表示されない
 * &lbrack;UI&rbrack; 3D キャプチャ後処理パラメーターのスライダーアニメーションを無効にする
 * &lbrack;UI&amp;rbrack；外側をクリックしても、マテリアル作成テンプレートウィンドウが閉じない
@@ -886,7 +999,7 @@ ht-degree: 0%
 
 * &amp;lbrack；カラーピッカー&amp;rbrack；解像度が異なる2台目のモニターでカラーを選択できない場合がある
 * &lbrack;Content&rbrack; Shapeライトウィジェットが球面投影法モードで機能しません
-* Stagerに送信されたディスプレイスメントを含むマテリアルのディスプレイスメントコントロールが失われます(&lbrack;Interoperability&rbrack; Material)
+* &lbrack;Stagerに送信されたディスプレイスメントとの相互運用性&rbrack;マテリアルは、ディスプレイスメントコントロールを失います
 
 ### 4.0.2バナナ
 
@@ -944,7 +1057,7 @@ ht-degree: 0%
 
 * &amp;lbrack；カラーピッカー&amp;rbrack；解像度が異なる2台目のモニターでカラーを選択できない場合がある
 * &lbrack;Content&rbrack; Shapeライトウィジェットが球面投影法モードで機能しません
-* Stagerに送信されたディスプレイスメントを含むマテリアルのディスプレイスメントコントロールが失われます(&lbrack;Interoperability&rbrack; Material)
+* &lbrack;Stagerに送信されたディスプレイスメントとの相互運用性&rbrack;マテリアルは、ディスプレイスメントコントロールを失います
 
 ### 4.0.1バナナ
 
@@ -964,7 +1077,7 @@ ht-degree: 0%
 * &amp;lbrack；レイヤー&rbrack;コンテンツに応じた塗りつぶしは、下のレイヤーを微調整するとスタックすることがある
 * &amp;lbrack；カラーピッカー&amp;rbrack；解像度が異なる2台目のモニターでカラーを選択できない場合がある
 * &lbrack;Content&rbrack; Shapeライトウィジェットが球面投影法モードで機能しません
-* Stagerに送信されたディスプレイスメントを含むマテリアルのディスプレイスメントコントロールが失われます(&lbrack;Interoperability&rbrack; Material)
+* &lbrack;Stagerに送信されたディスプレイスメントとの相互運用性&rbrack;マテリアルは、ディスプレイスメントコントロールを失います
 
 ### 4.0.0バナナ
 
@@ -1071,7 +1184,7 @@ ht-degree: 0%
 * &lbrack;Layers&rbrack; ImageフィールドのResetボタンは、ユーザが何かをペイントした場合は何も行いません
 * &lbrack;Layers&rbrack;ブラシツール使用時にキャッシュのレンダリングが機能しない
 * &amp;lbrack；レイヤー&amp;rbrack；削除されたレイヤーは、プロパティパネルに表示されます。
-* &lbrack;Layers&rbrack;プロジェクトアセットの切り替え時にレイヤの計算が停止することがある
+* &lbrack;Layers&rbrack;プロジェクトのアセットを切り替える際にレイヤーの計算が停止することがある
 * &lbrack;Project&rbrack; Samplerがディスクからプロジェクトを開けない場合がある
 * &lbrack;2D ビュー&rbrack; 2D ビューは常にデフォルトのマテリアル出力に戻ります
 
@@ -1079,7 +1192,7 @@ ht-degree: 0%
 
 * &amp;lbrack；カラーピッカー&amp;rbrack；解像度が異なる2台目のモニターでカラーを選択できない場合がある
 * &lbrack;Content&rbrack; Shapeライトウィジェットが球面投影法モードで機能しません
-* Stagerに送信されたディスプレイスメントを含むマテリアルのディスプレイスメントコントロールが失われます(&lbrack;Interoperability&rbrack; Material)
+* &lbrack;Stagerに送信されたディスプレイスメントとの相互運用性&rbrack;マテリアルは、ディスプレイスメントコントロールを失います
 
 ### 3.4.0アランチーニ
 
@@ -1092,7 +1205,7 @@ ht-degree: 0%
 * &lbrack;表示されるパラメーター&rbrack;プロパティパネルでパラメーターを表示および表示を解除する、パラメーターに関する新しい右クリックコンテキストメニュー
 * &lbrack;表示されるパラメーター&rbrack;表示されるパラメーターが表示されるパラーメーターパネルにリストされている
 * &lbrack;表示されるパラメーター&rbrack;カラードットとカラーディスクが複数の場所に追加され、表示されるパラメーターを簡単に特定できます
-* &amp;lbrack；公開パラメータ&rbrack;パラメータラベルは表示されるパラーメーターパネルで編集できます
+* &lbrack;表示されるパラメーター&rbrack;パラメータラベルは表示されるパラーメーターパネルで編集できます
 * &lbrack;表示されるパラメーター&amp;rbrack；書き出し不可能なパラメータの警告を表示する
 * &lbrack;表示されるパラメーター&rbrack;表示されたブレンドパラメータを含むレイヤを、非表示になった場所に移動すると、警告が表示される
 * &lbrack;表示されるパラメーター&rbrack; 表示されるパラメーターは、SBSおよびSBSAR形式で書き出されます。
@@ -1204,29 +1317,29 @@ ht-degree: 0%
 * &lbrack;Content&rbrack; Content-Aware Fillが画像、PBR マテリアル、環境光で機能しています
 * &lbrack;Content&rbrack; 「タイリングを保持」パラメーターを画像からマテリアルに追加（AI搭載）
 * &lbrack;Content&rbrack; 変形フィルタは、4点間のグリッドを表示できます
-* &amp;lbrack；相互運用性&rbrack;マテリアルをAdobe Substance 3D Stagerに送信
-* &lbrack;Tools&amp;rbrack；変形ツールまたは切り抜きツールのサイズを変更する際にCtrlキーを押して変形を中央に配置
-* &amp;lbrack；ツール&amp;rbrack；変形ツールまたは切り抜きツールのサイズを変更する際にShiftキーを押して、比率を正方形にロック
-* &amp;lbrack；ツール&rbrack;コピースタンプカーソルは、スタンプされる内容のプレビューを提供します
-* &lbrack;Tools&rbrack;コピースタンプ使用時に消しゴムカーソルで元のコンテンツをプレビュー
-* &lbrack;Tools&rbrack; Ctrl+Clickは、コピースタンプレイヤーに新しいスタンプを作成します。
+* &amp;lbrack；相互運用性&rbrack; マテリアルをAdobe Substance 3D Stagerに送信
+* &lbrack;Tools&rbrack;変形ツールまたは切り抜きツールのサイズを変更するときにCtrlキーを押して変形を中央に配置
+* &lbrack;Tools&rbrack;変形ツールまたは切り抜きツールのサイズを変更するときにShiftキーを押して、縦横比を正方形にロック
+* &lbrack;Tools&rbrack; クローンスタンプカーソルは、スタンプされる内容のプレビューを提供します
+* &lbrack;Tools&rbrack; クローンスタンプを使用する場合に、消しゴムカーソルで元のコンテンツをプレビューする
+* &lbrack;Tools&rbrack; Ctrl+Clickは、クローンスタンプレイヤーに新しいスタンプを作成します。
 * &amp;lbrack；ツール&amp;rbrack；連続するコピースタンプが1つのレイヤーにグループ化されるようになりました。
 * &lbrack;Tools&rbrack; Brush Toolbar UI Revamp
 * &lbrack;Tools&rbrack;セッション中はブラシツールバーの位置が固定されます
-* &amp;lbrack；ツール&amp;rbrack；軸による新しいブラシ分割オプション
-* &amp;lbrack；ツール&amp;rbrack；描画時に2Dビュー上でオーバーレイの表示と非表示を切り替え
-* &lbrack;Tools&amp;rbrack；新しいショートカット「X」キー（ブラシと消しゴムを切り替え）
-* &lbrack;Tools&amp;rbrack；新しいショートカット&quot;&lbrack;&quot; &quot;&rbrack;&quot;を使用してブラシサイズを変更
-* &amp;lbrack；ツール&amp;rbrack；消しゴムを切り替えるための新しいショートカット「E」キー
-* &lbrack;2Dビュー&amp;rbrack；環境光の作成時の新しい球面投影法モード
-* &lbrack;2D View&rbrack;ブラシツールは、球面投影法モードでサポートされています。
-* &lbrack;2D View&rbrack; Positionツールは、球面投影法モードでサポートされています。
-* &lbrack;2D View&amp;rbrack；取り消し/やり直しは、球面投影法モードでサポートされています。
-* &lbrack;2D View&rbrack; 球面投影法では、デフォルトの位置を設定して環境の中心を見ます。
-* &lbrack;2Dビュー&amp;rbrack；新しい露出コントロール
+* &amp;lbrack；ツール&rbrack; 軸別の新しいブラシタイリングオプション
+* &amp;lbrack；ツール&amp;rbrack；描画時に2D ビューの上にオーバーレイを非表示/表示
+* &lbrack;Tools&amp;rbrack；新しいショートカット、「X」キー、ブラシと消しゴムを切り替え
+* &lbrack;Tools&rbrack; New ショートカット, &quot;&lbrack;&quot; &quot;&rbrack;&quot; to change the Brush size
+* &lbrack;Tools&amp;rbrack；新しいショートカット「E」キー、消しゴムを切り替え
+* &lbrack;2D ビュー&rbrack; 環境光作成時の新規球面投影法モード
+* &lbrack;2D ビュー&rbrack;ブラシツールは、球面投影法モードでサポートされています。
+* &lbrack;2D ビュー&rbrack;ポジションツールは、球面投影法モードでサポートされています。
+* &lbrack;2D ビュー&amp;rbrack；取り消し/やり直しは、球面投影法モードでサポートされています。
+* &lbrack;2D ビュー&rbrack; 球面投影法では、デフォルトの位置を設定して環境の中心を表示します。
+* &lbrack;2D ビュー&amp;rbrack；新しい露光量制御
 * &lbrack;UI&rbrack;プロパティパネルの画像の微調整には、コンテンツのソース（画像またはレイヤーから）が表示されます
 * &lbrack;UI&rbrack;レイヤー/マテリアル出力ドロップダウンの背景を改善
-* &lbrack;UI&rbrack; 2Dビューでの解像度情報の新しい位置
+* &lbrack;UI&rbrack; 2D ビュー内の解像度情報の新しい位置
 * &lbrack;UI&rbrack; 3Dビューナビゲーションコントロールショートカットを含む新しいツールチップ
 * &lbrack;UI&rbrack;ブラシコントロール付きの新しいツールヒント
 * &lbrack;UI&rbrack; 投影のナビゲーションコントロールのショートカットを含む新しいツールチップ
@@ -1240,10 +1353,10 @@ ht-degree: 0%
 * &lbrack;Application&rbrack;アプリケーションが2D ビューへの切り替え時にクラッシュすることがある
 * &lbrack;Application&amp;rbrack；複数回の書き出し時にデッドロックまたはクラッシュが発生する可能性がある場合の修正
 * &lbrack;Application&rbrack; Substance 3D Designerと一致するチャンネルのデフォルト値を作成する
-* &lbrack;Application&rbrack;プロジェクトをロードしてもマテリアルの再計算がトリガーされない
+* &lbrack;Application&rbrack;プロジェクトを読み込んでもマテリアルの再計算がトリガーされない
 * &lbrack;Application&rbrack;テクスチャインポートドキュメントのURLを更新
 * &lbrack;Content&amp;rbrack；複合フィルターを使用している場合、再読み込み時に、更新すべきでないときに更新を要求するメッセージを表示する
-* 不透明度ブレンドを使用すると、Heightマップのコンテンツの詳細が消える(&lbrack; Content&rbrack; Details)
+* &amp;lbrack；不透明度ブレンドを使用すると、高さマップのコンテンツ&amp;rbrack；の詳細が消える
 * &lbrack;UI&rbrack;カラーダイアログで、スライダーのテキストフィールドを使用すると範囲外になる可能性があります
 * &lbrack;UI&amp;rbrack；使用リストに使用できない垂直スクロールバーがあります
 
@@ -1251,7 +1364,7 @@ ht-degree: 0%
 
 * &amp;lbrack；カラーピッカー&amp;rbrack；解像度が異なる2台目のモニターでカラーを選択できない場合がある
 * &lbrack;Content&rbrack; Shapeライトウィジェットが球面投影法モードで機能しません
-* Stagerに送信されたディスプレイスメントを含むマテリアルのディスプレイスメントコントロールが失われます(&lbrack;Interoperability&rbrack; Material)
+* &lbrack;Stagerに送信されたディスプレイスメントとの相互運用性&rbrack;マテリアルは、ディスプレイスメントコントロールを失います
 
 ### 3.2.1焼き鳥
 
@@ -1283,10 +1396,10 @@ ht-degree: 0%
 * &lbrack;Content&rbrack; レンガウォールフィルター：通常とHeightを16ビットに出力
 * &lbrack;Export&amp;rbrack；書き出しポップアップのデフォルトのファイル名が現在のマテリアル名ではありません
 * &amp;lbrack；書き出し&amp;rbrack；書き出しプリセットを使用して物理比で書き出すと、間違った寸法が表示される
-* &lbrack;Export&rbrack; MetallicがCLOエクスポートプリセットにありません
+* &lbrack;Export&rbrack;メタリックがCLO書き出しプリセットにありません
 * &lbrack;Export&amp;rbrack；書き出しカスタムプリセットを置き換える場合、表示名は更新されません
 * &amp;lbrack；レイヤー&amp;rbrack；最初に挿入されたレイヤーのカスタムチャンネルが検出されない
-* &lbrack;Layers&rbrack; Materialは、非表示レイヤーのツイークを変更するときに再評価されます。
+* &lbrack;Layers&rbrack; マテリアルが、非表示レイヤーのツィークを変更するときに再評価される(&amp;r)
 * &lbrack;Localization&rbrack;ツールチップが書き出しパネルでローカライズされない
 * &lbrack;物理サイズ&rbrack;アセットの物理サイズを無効にしても物理スケールは削除されません
 * &lbrack;物理サイズ&rbrack;Heightスケール値は、最初にスライダー境界の外側に設定することはできません
@@ -1311,7 +1424,7 @@ ht-degree: 0%
 **追加：**
 
 * &lbrack;物理サイズ&amp;rbrack；新規物理サイズパネル
-* &lbrack;物理サイズ&rbrack;マテリアル作成テンプレートウィンドウに物理サイズオプションを追加
+* &lbrack;物理サイズ&rbrack; マテリアル作成テンプレートウィンドウに物理サイズオプションを追加
 * &lbrack;物理サイズ&rbrack; 物理サイズ計測ツールを追加
 * &lbrack;物理サイズ&rbrack; 物理サイズ自動測定ツールを追加
 * &lbrack;物理サイズ&rbrack; 物理サイズ診断ツールを追加
@@ -1346,25 +1459,25 @@ ht-degree: 0%
 * &lbrack;Content&rbrack; New Channel Switch filter
 * &lbrack;Content&amp;rbrack；関連するすべてのフィルターが物理サイズを認識するようになりました
 * &amp;lbrack；コンテンツ&amp;rbrack；木目仕上げの新しいアイコン
-* &lbrack;Content&amp;rbrack；すべてのフィルターがAdobe標準マテリアル(ASM)チャンネルと互換性を持つようになりました
+* &lbrack;Content&amp;rbrack；すべてのフィルタがAdobe Standard Material(ASM)チャンネルと互換性を持つようになりました
 * &lbrack;Content&rbrack;フィルタに「環境」バリエーションが追加されました
 
 **修正済み：**
 
 * &lbrack;2D ビュー&rbrack;チャンネルを削除してもリストに残る
-* &lbrack;Application&rbrack;オペレーティングシステムのファイルエクスプローラーから読み込まれたアセットを複製できません
-* &lbrack;Application&amp;rbrack；終了時にクラッシュする
-* &lbrack;Application&rbrack;アセットパネルで「スターターアセット」をクリックするとクラッシュすることがある
-* &lbrack;Application&rbrack;マテリアルを削除するとクラッシュする
+* &lbrack;Application&rbrack;オペレーティングシステムのファイルエクスプローラーからロードされたアセットを複製できません
+* &lbrack;Application&rbrack; クラッシュ at exit
+* アセットパネルで「スターターアセット」をクリックすると、&lbrack;Application&amp;rbrack；にクラッシュすることがある
+* &lbrack;マテリアルを削除する際のApplication&rbrack; クラッシュ
 * &lbrack;Application&amp;rbrack；環境変数「SUBSTANCE_DISABLE_SPECIFIC_FEATURES」は、「0」または「0」に設定された場合もアクティブです。
-* &amp;lbrack；アプリケーション&amp;rbrack；複数のマテリアルを含むプロジェクトを保存中にフリーズする
-* &lbrack;Application&amp;rbrack；画像を読み込むとクラッシュする可能性があります
+* &lbrack;Application&amp;rbrack；複数のマテリアルでプロジェクトを保存中にフリーズする
+* &lbrack;Application&rbrack;イメージをインポートすると、クラッシュが発生する可能性があります
 * &lbrack;Application&amp;rbrack；初回起動時に一部のスターターアセットが見つからない
-* &amp;lbrack；書き出し&rbrack;アセットを書き出すとクラッシュすることがある
+* &lbrack;Export&rbrack;アセットを書き出すとクラッシュが発生することがある
 * &lbrack;Layers&amp;rbrack；レイヤーパネルが閉じているか表示されていない場合は、画像を読み込めません
 * &amp;lbrack；レイヤー&amp;rbrack；言語を変更すると、現在のアセットが再計算されます
 * &lbrack;Layers&amp;rbrack；読み込んだ画像の使用を変更しても、使用するフィルターバリエーションが更新されない
-* &lbrack;Layers&amp;rbrack；下のレイヤーを微調整するときに、画像のマテリアルへの変換(AI)が計算されない場合がある
+* &lbrack;Layers&amp;rbrack；下のレイヤーを微調整するときに、画像のマテリアル(AI)が計算されないことがある
 * &lbrack;Layers&rbrack; Image to Image (AI)が不要な場合に再計算されることがあります
 * &lbrack;Layers&rbrack;ディスク上でカスタムフィルターが更新された場合、更新の提案はありません
 * &lbrack;Layers&amp;rbrack；通常チャンネルが間違ったピクセル形式を持っていることがある
@@ -1410,7 +1523,7 @@ ht-degree: 0%
 
 **既知の問題：**
 
-* &lbrack;Realtime Engine 2021&amp;rbrack；大量の計算でアプリケーションがクラッシュする場合がある
+* &amp;lbrack；リアルタイムエンジン 2021&amp;rbrack；重い計算がアプリケーションをクラッシュにする可能性があります
 * &lbrack;Realtime エンジン 2021&rbrack; Realtime エンジン 2021は、AMD CPUとNvidia GPUの両方がインストールされているWindowsマシンでクラッシュします。
 * &amp;lbrack；カラーピッカー&amp;rbrack；解像度が異なる2台目のモニターでカラーを選択できない場合がある
 
@@ -1469,30 +1582,30 @@ ht-degree: 0%
 * &lbrack;UI&amp;rbrack；新しいグレースケールスライダーUI
 * &lbrack;Application&amp;rbrack；環境設定に通常の形式を追加
 * &lbrack;Application&amp;rbrack；画像読み込みレイヤーの標準形式は、環境設定で設定されたデフォルトの標準形式に従います
-* &amp;lbrack；アプリケーション&rbrack; 2Dビューでは、環境設定で設定した標準形式に従って標準が表示されます
+* &lbrack;Application&rbrack; 2D ビューでは、環境設定で設定された標準フォーマットに従って標準が表示されます
 * &lbrack;Application&amp;rbrack；標準は、環境設定で設定された標準フォーマットでエクスポートされます
-* &amp;lbrack；書き出し&rbrack; SBSおよびSBSARファイルの書き出しに通常の形式パラメーターを追加
-* &lbrack;Export&rbrack; SBSおよびSBSARファイルの書き出しにシェーダ設定を追加
-* &lbrack;Export&amp;rbrack；書き出したSBSグラフのデフォルト解像度を設定する
+* &lbrack;Export&rbrack; SBSおよびSbsar ファイル書き出しに通常のフォーマットパラメーターを追加
+* &lbrack;Export&rbrack; SBSへのSbsar ファイル設定の追加とシェーダーの書き出し
+* &lbrack;Export&amp;rbrack；書き出したSBS グラフのデフォルト解像度を設定する
 * &amp;lbrack；複合フィルター&rbrack; 7zを使用したSSAフィルターのパッケージ(&amp;R)
 * &amp;lbrack；複合フィルター&amp;rbrack；複合フィルターにカテゴリメタデータを追加
 * &amp;lbrack；複合フィルター&amp;rbrack；複合フィルターはサムネールを埋め込むことができます
 * &amp;lbrack；複合フィルター&amp;rbrack；複合フィルター拡張機能(.ssafilter)をコンテンツの取得ダイアログに追加
 * &amp;lbrack；複合フィルター&rbrack;アセットパネルの複合フィルター(.ssafilter)の読み込み
-* &lbrack;Engine&rbrack; Substanceエンジンをv8.2.0にアップデート
+* &lbrack;エンジン&rbrack; substance エンジンをv8.2.0に更新
 
 **修正済み：**
 
 * &lbrack;Application&amp;rbrack；接続されたローカルフォルダがハングする可能性があります
-* &lbrack;Application&amp;rbrack；終了時にクラッシュする
-* &lbrack;Application&rbrack; Samplerの2つのインスタンスを起動するとクラッシュする
+* &lbrack;Application&rbrack; クラッシュ at exit
+* Samplerの2つのインスタンスを起動する際の&lbrack;Application&rbrack; クラッシュ
 * &lbrack;Content&rbrack; Crop filter has a random seed tweak
-* &lbrack;Content&amp;rbrack；一部のSubstanceマテリアルがアップグレードされない場合があります
-* &lbrack;Export&amp;rbrack；新しく追加したカスタムプリセットで書き出すとクラッシュする
+* &lbrack;Content&amp;rbrack；一部のマテリアルがアップグレードされない場合がある
+* &amp;lbrack；新しく追加したカスタムプリセットで書き出すときに書き出し&rbrack; クラッシュが発生する
 * &lbrack;Export&rbrack;パッケージの推定サイズがエクスポートポップアップに表示されない
 * &lbrack;Export&rbrack; SBSおよびSBSARファイルの書き出し時のメモリリークを修正
 * &amp;lbrack；複合フィルター&amp;rbrack；複合フィルターの入力が重複している可能性があります
-* &amp;lbrack；複合フィルター&rbrack;フィルターに満たされていない参照がある場合にクラッシュする
+* フィルターに満たされていないリファレンスがある場合に&amp;lbrack；複合フィルター&rbrack; クラッシュ
 * &amp;lbrack；複合フィルター&amp;rbrack；複合フィルターを含むレイヤースタックを並べ替えたときのクラッシュ
 * &amp;lbrack；複合フィルター&rbrack;レンダリングがハングする場合がある
 * &amp;lbrack；イメージのインポート&rbrack;イメージのインポートにより複数のレンダリングがトリガーされる
@@ -1514,7 +1627,7 @@ ht-degree: 0%
 
 **既知の問題：**
 
-* &lbrack;Realtime Engine 2021&amp;rbrack；大量の計算でアプリケーションがクラッシュする場合がある
+* &amp;lbrack；リアルタイムエンジン 2021&amp;rbrack；重い計算がアプリケーションをクラッシュにする可能性があります
 * &lbrack;Realtime エンジン 2021&rbrack; Realtime エンジン 2021は、AMD CPUとNvidia GPUの両方がインストールされているWindowsマシンでクラッシュします。
 * &amp;lbrack；カラーピッカー&amp;rbrack；解像度が異なる2台目のモニターでカラーを選択できない場合がある
 
@@ -1559,7 +1672,7 @@ ht-degree: 0%
 * SBSAR書き出し使用時、&amp;lbrack；書き出し&amp;rbrack；環境は8ビット
 * &lbrack;Export&amp;rbrack；書き出した画像ファイル名の余分なスペースを削除
 * &lbrack;Export&rbrack;カスタム書き出しプリセットクラッシュの置換または削除
-* &lbrack;Layers&amp;rbrack；入力カウントが一致しない場合のクラッシュを回避
+* &lbrack;Layers&amp;rbrack；入力カウントが一致しない場合はクラッシュを避ける
 * &amp;lbrack；画層&rbrack;ベースマテリアル画層の挿入時のクラッシュ
 * &lbrack;Layers&rbrack; Filter input count is capped to default value
 * &amp;lbrack；画層&amp;rbrack；やり直しエラーにより、ブレンドの種類がHeightブレンドに変更される(&amp;R)
@@ -1568,17 +1681,17 @@ ht-degree: 0%
 * &lbrack;Layers&rbrack; 「すべての設定をリセット」ボタンで、ドロップダウンウィジェットの値がリセットされない
 * &lbrack;Layers&rbrack; Undo/redo when changing an image in the Image Import layer marks the project as modified and so to save
 * &lbrack;Layers&rbrack; Usage may be stopped by blend layers
-* &lbrack;Project&amp;rbrack；依存フォルダーのないレガシープロジェクトを読み込むとクラッシュする
-* &amp;lbrack；プロジェクト&amp;rbrack；保存後に取り消し/やり直しを使用するとクラッシュする
+* 依存ファイルフォルダーのないレガシープロジェクトを読み込むときに、&amp;lbrack；プロジェクト&rbrack; クラッシュが発生します。
+* &amp;lbrack；保存後に取り消し/やり直しを使用した場合のプロジェクト&rbrack;クラッシュ
 * &amp;lbrack；プロジェクト&rbrack;アセットを含むSbsar ファイルを開くと、マテリアル環境光が作成される
-* &lbrack;Project&rbrack;マテリアル名を変更すると、サムネイルの生成が開始される場合があります
+* &lbrack;Project&rbrack;サムネール名を変更すると、マテリアルの作成が開始される場合がある
 * &lbrack;Project&rbrack; マテリアル名を変更後に保存すると、そのプロジェクトが未変更としてマークされる
 * &lbrack;Project&rbrack; マテリアル名を変更した後の一部の変更内容が保存されない
-* &amp;lbrack；レンダリング&amp;rbrack；明るいドットが2020リアルタイムエンジンの環境に表示される
+* &amp;lbrack；レンダリング&amp;rbrack；明るいドットが2020年リアルタイムエンジンで表示される
 * &amp;lbrack；リアルタイムエンジン 2021を使用してサイズを変更する際のレンダリング&rbrack; クラッシュ
 * &amp;lbrack；レンダリング&rbrack; Heightレベルの変更時にシャドウを再計算
 * &lbrack;Assets&amp;rbrack；接続されたフォルダは、無効なファイルを追加すると新規アセットのインデックス作成を停止します。
-* &amp;lbrack；アセット&rbrack;ローカルフォルダーを多くのマテリアルと接続するとクラッシュする
+* ローカルフォルダーを多くのマテリアルと接続する際の&lbrack;Assets&rbrack; クラッシュ
 * &lbrack;UI&rbrack; 2D/3Dビューボタンにツールチップがありません
 * &lbrack;UI&rbrack;アセットパネル内のすべてのアセットが起動時にハイライト表示される
 * &lbrack;UI&rbrack;ブレッドクラムが、マテリアルの読み込み時にアセットパネルに表示されないことがある
@@ -1592,14 +1705,14 @@ ht-degree: 0%
 * &lbrack;UI&rbrack;フルスクリーンモードがフルスクリーンではない
 * &lbrack;UI&rbrack;ドッキングされていないパネルは、MacOSでアクティブになっていない場合でも、常に一番上に表示されます。
 * &lbrack;UI&amp;rbrack；ようこそ画面のバナー画像を更新
-* &lbrack;Content&rbrack; Tiling filterが周囲のオクルージョンチャンネルを処理しない
+* &lbrack;Content&rbrack; タイリングフィルターがambient occlusionチャンネルを処理しない
 * &lbrack;Content&rbrack; Quilt Stitchのウェルトアセンブリシームの選択とダイアモンドパターンの問題
 * &lbrack;Content&rbrack; エンボスフィルタが256 x 256 pxで動作する
 * &lbrack;Content&rbrack;オフセットが0より大きい場合の下限タイルのタイリングの問題を修正
 
 **既知の問題：**
 
-* &lbrack;Realtime Engine 2021&amp;rbrack；重い計算、アプリケーションのクラッシュ
+* &amp;lbrack；リアルタイムエンジン 2021&amp;rbrack；重い計算、アプリケーションをクラッシュ
 * &lbrack;Realtime エンジン 2021&rbrack; Realtime エンジン 2021は、AMD CPUとNvidia GPUの両方を搭載したWindowsマシンでクラッシュします。
 
 ### 3.0.0ワッフル
@@ -1623,9 +1736,9 @@ ht-degree: 0%
 * &lbrack;UI&rbrack; 「コンテンツを取得」ボタンを使用して、アセットに直接ファイルを読み込む
 * &lbrack;UI&rbrack; 「コンテンツを取得」ボタンを使用して、レイヤーに直接ファイルを読み込む
 * &lbrack;UI&rbrack; 「コンテンツを取得」ボタンを使用してSubstance 3D Assets webサイトに直接アクセス
-* &lbrack;UI&amp;rbrack；解像度ウィジェットにビューポートから直接アクセスできるようになりました
+* &lbrack;UI&amp;rbrack；解像度ウィジェットにビューポートから直接アクセスできるようになりました。
 * &lbrack;UI&amp;rbrack；すべてのUI要素が動的にロードされるようになりました
-* &lbrack;UI&rbrack;ショートカット – 「2」を使用して2Dビューの表示を切り替え
+* &lbrack;UI&rbrack; ショートカット - 「2」を使用して、2D ビューの表示/非表示を切り替えます。
 * &lbrack;UI&rbrack; ショートカット - 「3」を使用して3Dビューの表示を切り替えます。
 * &amp;lbrack；ようこそ画面&rbrack; 「新規」ボタンを使用してワンクリックでプロジェクトを作成
 * &amp;lbrack；ようこそ画面&amp;rbrack；新しいアートワークバナー
@@ -1652,12 +1765,12 @@ ht-degree: 0%
 * &lbrack;環境光&rbrack; 環境光を作成するときに、ドラッグ&amp;ドロップすると環境光作成テンプレートウィンドウが表示される
 * &amp;lbrack；環境&rbrack; 環境光作成テンプレートで、[環境光の読み込み]を選択して、3Dビューの環境にイメージを割り当てます
 * &lbrack;環境光&rbrack; 環境光作成テンプレートで「HDR結合」を選択し、様々な露光量で複数の360度画像から環境光を作成します
-* &amp;lbrack；環境光&amp;rbrack；環境光作成テンプレートで、「ビットマップとして使用」を選択してイメージを編集してから、環境光を作成します。
+* &lbrack;環境光&rbrack; 環境光作成テンプレートで「ビットマップとして使用」を選択して、環境光を作成する前にイメージを編集します。
 * &lbrack;Environment&rbrack; Image Importレイヤで環境光の使用状況を割り当て、3DビューのEnvironmentにイメージを直接割り当てます
 * &amp;lbrack；環境&rbrack; 環境光チャンネルの2D ビューには、3Dビューと同じようにレンダリングを表示するための自動カラー補正があります
 * &lbrack;環境光&rbrack; 環境光作成用の新しい専用コンテンツ
 * &amp;lbrack；アセットパネル&rbrack;リソースとフィルターパネルが新しいアセットパネルに統合されます。
-* &amp;lbrack；アセットパネル&amp;rbrack；現在、アセットパネルは、次のアセットタイプをサポートしています。マテリアル、フィルター、および画像
+* &amp;lbrack；アセットパネル&amp;rbrack；現在、アセットパネルは、次のアセットタイプをサポートしています。 マテリアル、フィルター、画像
 * &amp;lbrack；アセットパネル&amp;rbrack；すべてのスターターアセットは、「スターターアセット」セクションからアクセスできます
 * &amp;lbrack；アセットパネル&rbrack;スターターアセットセクションが読み取り専用である
 * &amp;lbrack；アセットパネル&amp;rbrack；新規「自分のアセット」セクション
@@ -1666,9 +1779,9 @@ ht-degree: 0%
 * &amp;lbrack；アセットパネル&rbrack;アセットパネルでローカルフォルダーを接続して新しいセクションを追加
 * &amp;lbrack；アセットパネル&amp;rbrack；現在のフォルダーとそのサブフォルダーが検索されます。
 * &amp;lbrack；アセットパネル&rbrack;ブレッドクラムを使用してフォルダーとサブフォルダーを移動
-* &amp;lbrack；アセットパネル&amp;rbrack；現在のフォルダーをマテリアル、フィルター、またはイメージでフィルターします
+* &amp;lbrack；アセットパネル&amp;rbrack；現在のフォルダーをマテリアル、フィルターまたは画像でフィルタリングする
 * &amp;lbrack；アセットパネル&amp;rbrack；複数のフィルターを組み合わせて、マテリアルと画像のみを取得
-* &amp;lbrack；アセットパネル&rbrack;グリッドまたはリストを切り替えて表示を変更する
+* &amp;lbrack；アセットパネル&rbrack; グリッドまたはリストを切り替えて表示を変更する
 * &amp;lbrack；アセットパネル&rbrack;フィルターはアイコンで表示されます
 * &amp;lbrack；アセットパネル&amp;rbrack；画像がプレビューと共に表示される
 * &amp;lbrack；アセットパネル&amp;rbrack；幅を大きくすると、特定のビューでフォルダー間を移動するためのパネルのレイアウトが変更されます。
@@ -1744,7 +1857,7 @@ ht-degree: 0%
 **既知の問題：**
 
 * &amp;lbrack；リアルタイムエンジン 2021&rbrack;レイアウトの変更、アプリケーションのクラッシュ
-* &lbrack;Realtime Engine 2021&amp;rbrack；重い計算、アプリケーションのクラッシュ
+* &amp;lbrack；リアルタイムエンジン 2021&amp;rbrack；重い計算、アプリケーションをクラッシュ
 * &amp;lbrack；パネル&rbrack; MacOS – ドッキングされていないパネルが、すべてのアプリケーションの前面に表示されます。
 * &lbrack;Widgets&rbrack;変形および位置ウィジェットが消える可能性があります。 レイヤーの非表示と再表示を切り替えて表示します。
 * &amp;lbrack；書き出し&rbrack; 環境光のSBSAR書き出しでは、32ビット深度の精度が失われます
@@ -1768,10 +1881,10 @@ ht-degree: 0%
 
 **既知の問題：**
 
-* 高解像度の画像でのImage to Material（AI搭載）の使用は遅くなる可能性があります
+* 高解像度の画像での画像からマテリアルへの変換（AI搭載）の使用は遅くなることがあります
 * 高解像度で、コンテンツに応じた塗りつぶしフィルターの処理が遅い
 * スライダーに特定の値を入力するときは、昏睡やポイントを無視することができます
-* まったく同じマテリアルレイヤースタックを2回保存できない
+* まったく同じレイヤースタックを2倍保存できない
 
 ### 2.3.1(2020.3.1)バーミセリ
 
@@ -1857,17 +1970,17 @@ ht-degree: 0%
 * &amp;lbrack；アプリケーションを閉じるときのアプリケーション&rbrack; クラッシュ
 * &lbrack;Application&rbrack; MacOSでのVRAMの金額検出の修正
 * &lbrack;Export&amp;rbrack；一部の書き出しプリセットが見つからない
-* &lbrack;Content&amp;rbrack；油彩エフェクト – 高ディスプレイスメント振幅でHeight範囲を修正
+* &lbrack;Content&amp;rbrack；油彩ペイントエフェクト – 高ディスプレイスメント振幅でHeight範囲を修正
 * &lbrack;Content&rbrack; Make It Tile Advanced - No washed out basecolor at export
-* &lbrack;Content&rbrack; Make It Tile Advanced - AOが強すぎる場合、ベースカラーの白いマスク
+* &lbrack;Content&rbrack; Make It Tile Advanced - AOが強すぎる場合のベースカラーの白のマスク
 * &lbrack;Content&amp;rbrack；調整 – 画像で機能するようになりました(scan1, ...)
 
 **既知の問題：**
 
-* 高解像度の画像でのImage to Material（AI搭載）の使用は遅くなる可能性があります
+* 高解像度の画像での画像からマテリアルへの変換（AI搭載）の使用は遅くなることがあります
 * 高解像度で、コンテンツに応じた塗りつぶしフィルターの処理が遅い
 * スライダーに特定の値を入力するときは、昏睡やポイントを無視することができます
-* まったく同じマテリアルレイヤースタックを2回保存できない
+* まったく同じレイヤースタックを2倍保存できない
 
 ### 2.2.1(2020.2.1)うどん
 
@@ -1875,12 +1988,12 @@ ht-degree: 0%
 
 **追加：**
 
-* &lbrack;Layers&rbrack; In App Error message when Image to Material (AI-Powered)がメモリ不足です
+* &lbrack;Layers&rbrack; In App Error message when Image to Memory (AI-Powered) is out of マテリアル
 
 **修正済み：**
 
-* &lbrack;Layers&rbrack; Image to Material （AI搭載）が、Specular/光沢ワークフローでは機能しません
-* &lbrack;Layers&amp;rbrack；画像からマテリアルへ（AIを使用）を使用中にビデオメモリが不足するとクラッシュする
+* &lbrack;Layers&rbrack; Image to Image （AI搭載）が、Specular/光沢度ワークフローでは動作しない
+* &lbrack;Layers&rbrack; Image to Memory（AIを利用）を使用中にビデオマテリアルが不足した場合のクラッシュ
 * &lbrack;Layers&rbrack; Disk cache is not used for display when opening a スタック
 * &amp;lbrack；レイヤー&rbrack; Nvidia RTX 8000の検出
 * &lbrack;Layers&rbrack;スプラッタ入力の外側にレイヤを移動できないことがあります
@@ -1911,11 +2024,11 @@ ht-degree: 0%
 
 **既知の問題：**
 
-* 高解像度の画像でのImage to Material（AI搭載）の使用は遅くなる可能性があります
-* 古いNVIDIAドライバー（400.x未満）でDelighterがクラッシュする
+* 高解像度の画像での画像からマテリアルへの変換（AI搭載）の使用は遅くなることがあります
+* 古いNVIDIAドライバー（400.x未満）のクラッシュを喜ばせる
 * 高解像度で、コンテンツに応じた塗りつぶしフィルターの処理が遅い
 * スライダーに特定の値を入力するときは、昏睡やポイントを無視することができます
-* まったく同じマテリアルレイヤースタックを2回保存できない
+* まったく同じレイヤースタックを2倍保存できない
 
 ### 2.2.0(2020.2.0)うどん
 
@@ -1924,19 +2037,19 @@ ht-degree: 0%
 **追加：**
 
 * &lbrack;Create&rbrack; WindowsおよびLinuxで利用可能なNew Image to Image (AI powered)フィルタ
-* &amp;lbrack；作成&rbrack;ビットマップをマテリアルに名前変更してイメージをマテリアル(B2M)に変更
+* &lbrack;Create&rbrack;ビットマップをマテリアルに名前を変更してイメージをマテリアル(B2M)に変更
 * &lbrack;Image Import&rbrack; New マテリアル作成テンプレートポップアップ
 * &lbrack;Image Import&rbrack; New &quot;ベースマテリアルを追加&quot;オプション
-* &amp;lbrack；画像の読み込み&amp;rbrack；追加の画像をマテリアル作成テンプレートにドラッグ&amp;ドロップ可能
+* &lbrack;Image Import&rbrack; Be able to drag and drop additional images in the Image Creation Template
 * &lbrack;Image Import&rbrack; Be able to remove images in the Image Creation Template
 * &lbrack;Image Import&rbrack;ファイル名に基づいて読み込まれたビットマップにチャンネルを自動的に割り当てる
-* &amp;lbrack；イメージの読み込み&amp;rbrack；法線マップを反転できる
-* &lbrack;2D View&rbrack;ペイントモードの導入
+* &amp;lbrack；画像の読み込み&rbrack; 法線マップを反転できる
+* &lbrack;2D ビュー&rbrack;ペイントモードの導入
 * &lbrack;2D ビュー&amp;rbrack；絵画タイル
 * &lbrack;2D ビュー&rbrack;ブラシカラーのグレースケール値を設定する
 * &lbrack;2D ビュー&rbrack;ペイント中にパンとズーム
 * &lbrack;2D ビュー&rbrack;ブラシのグレースケール値を反転するX ショートカット
-* &lbrack;2D View&rbrack; &amp;lbrack；および&rbrack;ショートカットによるブラシサイズの変更
+* ブラシサイズを変更するための&lbrack;2D ビュー&rbrack; &amp;lbrack；および&rbrack;ショートカット
 * &lbrack;2D ビュー&rbrack; Ctrl （またはCmd） +マウスホイールでブラシサイズを変更
 * &lbrack;2D ビュー&rbrack;クローンパッチを使用する際に、ソース位置を変更できるようになりました。
 * &lbrack;Layers&rbrack; Shiftキーを押しながらアトラスを自動散乱にドラッグ&amp;ドロップ
@@ -1949,11 +2062,11 @@ ht-degree: 0%
 * &lbrack;UI&amp;rbrack；右クリックオプション（クリア、コピー、ペースト）を使用した新しいカラーウィジェット
 * &lbrack;UI&rbrack;ペイントツールオプションを使用した新規画像ウィジェット
 * &lbrack;UI&amp;rbrack；画像ウィジェット内の読み込まれた画像にペイントを合わせることができます。
-* &amp;lbrack；レンダリング&amp;rbrack；新規デフォルトカメラ位置
+* &amp;lbrack；レンダリング&amp;rbrack；新しいデフォルトのカメラ位置
 * &lbrack;Export&rbrack; SubstanceファイルがSubstance Designer 2020.1.2(10.1.2)にエクスポートされる
 * &amp;lbrack；パフォーマンス&rbrack;アプリケーション起動時間の改善
 * &lbrack;Performance&amp;rbrack；非同期タスク処理の改善
-* &amp;lbrack；パフォーマンス&rbrack;レイヤーの追加、削除、移動時にレイヤースタックのパフォーマンスを向上
+* &lbrack;Performance&rbrack;レイヤーを追加、削除、移動するときにレイヤースタックのパフォーマンスを向上させる
 * &amp;lbrack；パフォーマンス&rbrack;イメージからマテリアルへ（AI搭載）は、RTX GPUでより高速に実行されます。
 * &lbrack;Content&amp;rbrack；新規メッシュ：女性Tシャツ、男性Tシャツ、靴
 * &lbrack;Content&amp;rbrack；新規ブレンドモード – チャンネルごとのブレンド
@@ -1978,19 +2091,19 @@ ht-degree: 0%
 **修正済み：**
 
 * &amp;lbrack；レイヤー&amp;rbrack；読み込んだ画像の読み込み回数が多すぎます
-* &amp;lbrack；レイヤー&rbrack;スタックの一番下にコピーパッチを作成するとクラッシュする
-* &amp;lbrack；レイヤー&rbrack;スタックの一番下にマテリアルを追加すると、そのマテリアルが不安定になる
+* &lbrack;スタックの下部にコピーパッチを作成する際のレイヤー&rbrack; クラッシュ
+* &amp;lbrack；レイヤー&rbrack; スタックの下部にマテリアルを追加すると、そのエレメントは不安定になる
 * &amp;lbrack；レイヤー&amp;rbrack；画像の読み込み後にフィルターが正しく動作しない
 * カスタムフィルターを使用してプロジェクト間でワークフローを切り替える場合、&lbrack;Layers&rbrack; workflow_typeの値が更新されない
 * &lbrack;Layers&rbrack;レイヤが選択されていない場合は「レイヤを削除」ボタンを無効にする
-* &amp;lbrack；レイヤー&rbrack;クローンパッチを含むアセットを読み込むとクラッシュする
-* &lbrack;Layers&rbrack; Normal to HeightフィルターがMacOsでクラッシュする
-* &lbrack;Application&amp;rbrack；前後の環境マップをロードするとクラッシュする
+* &lbrack;クローンパッチを含むアセットを読み込むときにレイヤー&rbrack; クラッシュが発生する
+* &lbrack;Layers&rbrack; Normal to Heightフィルタークラッシュ (macOs)
+* &amp;lbrack；前後の環境マップを読み込む際のApplication&rbrack; クラッシュ
 * &amp;lbrack；アプリケーション&amp;rbrack；一部のグラフィックタブレットドライバーがインストールされている場合のパフォーマンスの問題
 * &lbrack;Application&rbrack; EXR 32ビットファイルの読み込みが黒になる
-* &lbrack;Application&rbrack;アセットのロードおよびアンロード時にクラッシュする
-* &amp;lbrack；アプリケーション&amp;rbrack；検索から作成に切り替えるとクラッシュする
-* &amp;lbrack；マテリアルを保存する際のターゲットコレクションが現在のプロジェクトのものでない場合(&rbrack;)
+* &lbrack;Application&rbrack;アセットのロード/アンロード時のクラッシュ
+* exploreからcreateに切り替えたときの&lbrack;Application&rbrack; クラッシュ
+* &lbrack;Application&rbrack; マテリアル保存時の対象コレクションが現在のプロジェクトのものではない
 * &lbrack;Application&rbrack;バックアップを修正して再起動
 * &amp;lbrack；画像の読み込み&rbrack; グレースケールイメージを正しく読み込む
 * &lbrack;Content&amp;rbrack；新しいマトリックス処理用の新しいフィルタ
@@ -2099,7 +2212,7 @@ ht-degree: 0%
 * &amp;lbrack；バージョンチェッカー&rbrack;バージョンチェックの設定
 * &lbrack;Content&amp;rbrack；新しいスターターマテリアル
 * &lbrack;Content&rbrack;ビットマップをマテリアルに変換 – メタリックのチャンネル（均一、カスタム画像の読み込み、カラー選択）を定義できるようになります。
-* &lbrack;Content&rbrack;Adjustment - PBR Specular/光沢ワークフローのサポートを追加
+* &lbrack;Content&rbrack;Adjustment - PBR Specular/光沢度ワークフローのサポートを追加
 * &lbrack;Content&rbrack; Atlas Scatter – 新しいパラメータ
 
 **修正済み：**
@@ -2108,7 +2221,7 @@ ht-degree: 0%
 * &amp;lbrack；プロジェクト&rbrack;プロジェクトを何度も読み込んだり開いたりするときのクラッシュを修正
 * &amp;lbrack；名前のないマテリアルを読み込むときのApplication&rbrack; クラッシュ
 * &lbrack;Application&amp;rbrack；見つからないファイルを再読み込みするときに認識する(&amp;R)
-* &amp;lbrack；アプリケーション&rbrack;シャットダウン時にランダムにクラッシュする問題を修正
+* &lbrack;Application&rbrack;シャットダウン時にランダムなクラッシュを修正
 * &lbrack;Application&rbrack; Createでマテリアルをアンロードする際の稀なクラッシュを修正
 * &amp;lbrack；アプリケーション&rbrack; UIコントロール使用時のランダムなクラッシュを修正
 * &lbrack;Application&rbrack; Windows 10でのログファイルのデスクトップへの書き出しを修正
@@ -2116,20 +2229,20 @@ ht-degree: 0%
 * &lbrack;UI&rbrack;ワンクリックでプロジェクトを開く
 * &lbrack;UI&amp;rbrack；最小および最大スライダー値を正しく設定
 * &lbrack;UI&rbrack; IDの代わりにチャンネル使用状況のラベルを表示
-* &lbrack;UI&rbrack;マテリアルをクリックすると、常にツイークパネルが開いたり閉じたりします
+* &lbrack;UI&rbrack; マテリアルをクリックすると、常にツイークパネルが開く/閉じる
 * &lbrack;UI&amp;rbrack；非表示レイヤーの色を修正
 * &lbrack;UI&amp;rbrack；ようこそ画面のボタンの改善
 * &amp;lbrack；画層&amp;rbrack；不必要な再計算を減らす
-* &lbrack;Layers&rbrack;クローンパッチを使用するとクラッシュする
+* &amp;lbrack；画層&rbrack;クローンパッチ使用時のクラッシュ
 * &lbrack;Layers&rbrack;イメージの読み込みレイヤを選択しても計算がトリガーされなくなりました
-* &amp;lbrack；レイヤー&rbrack;コピーパッチおよびコンテンツに応じた塗りつぶしレイヤーが、選択時に再計算されなくなりました
+* &lbrack;Layers&rbrack; 「クローンパッチ」オプションと「コンテンツに応じる」塗りつぶしレイヤーを選択すると再計算されなくなる
 * &amp;lbrack；チャンネル設定&amp;rbrack；使用を有効または無効にするとレンダリングがトリガーされるようになりました
 * &lbrack;Resources&rbrack;ライブラリ内のスタックを一括クリックする際にフリーズを防止
 * &lbrack;Resources&amp;rbrack；以前に追加したリンクされたフォルダーを再度追加すると、パフォーマンスが低下します
 * &lbrack;Resources&amp;rbrack；削除された。sbsar ファイルを開こうとした際のクラッシュを修正しました
 * &lbrack;Performance&rbrack;パラメータにアクセスするためにマテリアルをロードしない
 * &lbrack;Performance&rbrack;プロジェクトまたはオーサリングされたマテリアルで使用されている場合にのみ、アセットをバックアップする
-* &amp;lbrack；書き出し&amp;rbrack；書き出しキューの固定マテリアルがスキップされたり、間違ったパラメーターで書き出されることがある
+* &lbrack;Export&amp;rbrack；書き出しキューの固定マテリアルがスキップされたり、間違ったパラメーターで書き出されることがある
 * &lbrack;2D ビュー&amp;rbrack；復元されたパンとズーム
 * &lbrack;Content&amp;rbrack；寄木パターンはAmbient occlusionチャンネルを考慮します
 * &lbrack;Content&rbrack; ペイント – カスタムマスクを有効にしたときにマスク入力を表示
@@ -2232,7 +2345,7 @@ ht-degree: 0%
 
 **追加：**
 
-* &lbrack;Layers&rbrack; SaveとSave asのオプションには、レイヤースタックツールバーのインタフェースからアクセスできます。
+* &lbrack;Layers&rbrack; SaveとSave as optionsには、Layers スタックツールバーのインタフェースからアクセスできます。
 * フォルダー間を移動するためのリソースパネルの&amp;lbrack；リソース&rbrack;クリアなブレッドクラム
 * &lbrack;Resources&amp;rbrack；上のすべてのフォルダにアクセスするために戻るボタンを押したままにする
 * &lbrack;Resources&amp;rbrack；読み込んだマテリアルの再読み込みを追加オプションを使用して最新バージョンに更新
@@ -2291,28 +2404,28 @@ ht-degree: 0%
 * &lbrack;Layers&rbrack; クローンパッチとコンテンツに応じた塗りつぶしフィルターの使用時にクラッシュが発生しないようにする
 * &lbrack;Layers&rbrack;スプラッタ入力スロットでフィルタをドラッグアンドドロップ中にクラッシュを修正(&amp;R)
 * &lbrack;Resources&rbrack;ローカルフォルダーのリンク時またはSubstance Alchemistへのリソースの読み込み時に発生するクラッシュの修正
-* &lbrack;Collection&rbrack;マテリアルを迅速に切り替える際のクラッシュを修正
+* &lbrack;Collection&rbrack;マテリアル間の迅速な切り替え時のクラッシュを修正
 * &lbrack;UI&amp;rbrack；値がNULLであるか、ビューポート上のタイリングやディスプレイスメントのスライダーで無効であるときに、クラッシュを修正
-* &lbrack;Inspire&rbrack; 「Inspire」タブへのアクセス中のクラッシュを修正
-* &lbrack;Inspire&amp;rbrack；保存されたばかりのレイヤースタック素材にインスピレーションを与えているときにクラッシュする問題を修正
-* &lbrack;Performance&rbrack;ヘビーSubstanceマテリアルとフィルター（タイリング）の処理速度が向上
+* &amp;lbrack；インスパイア&rbrack; 「インスパイア」タブへのアクセス中のクラッシュの修正
+* &lbrack;Inspire&amp;rbrack；保存されたばかりのレイヤーのマテリアルでインスピレーションを得ながらクラッシュを修正
+* &lbrack;Performance&rbrack;ヘビーマテリアルとフィルター(タイリング)の処理速度が向上
 * &lbrack;Help&rbrack;エクスポートログファイルを修正
 * &lbrack;Content&rbrack; Randomizerフィルタはすべてのチャネルで動作
 * &lbrack;Content&rbrack;マルチアングルのワークフローでは、すべてのスキャンが考慮されます
-* &amp;lbrack；コンテンツ&rbrack; AOブレンド正しいブレンド
-* &lbrack;Content&amp;rbrack；曲線ブレンド正しいブレンド
-* &amp;lbrack；コンテンツ&rbrack;カラーIDブレンド補正ブレンド
-* &lbrack;Content&rbrack; Custom Mask Blend correct blend
+* &amp;lbrack；コンテンツ&rbrack; AO ブレンド補正ブレンド
+* &amp;lbrack；コンテンツ&rbrack;ブレンド補正ブレンド
+* &lbrack;Content&rbrack; Color ID ブレンド補正ブレンディング
+* &amp;lbrack；コンテンツ&rbrack;カスタムマスクブレンド補正ブレンド
 * &lbrack;Content&rbrack;ラフネス修正用の補正フィルターを修正
 * &lbrack;Content&rbrack;カスタム通常チャンネルアップロード用のベースマテリアルフィルタを修正
 * &lbrack;Content&rbrack; Fix Custom Import pattern of the Embossing filter
 
 **既知の問題：**
 
-* 1つのマテリアルに複数の区切り文字を使用することはお勧めしません
-* 古いNVIDIAドライバー（400.x未満）でDelighterがクラッシュする
+* 1つのマテリアルに複数の区切り記号を使用することはお勧めしません
+* 古いNVIDIAドライバー（400.x未満）のクラッシュを喜ばせる
 * スライダーに特定の値を入力するときは、昏睡やポイントを無視することができます
-* 「通常からHeight」フィルターは、MacOSでクラッシュする可能性があります
+* macOSで「Heightに垂直」フィルターがクラッシュすることがある
 
 ### 1.1.0(2019.1.0)ごま
 
@@ -2345,8 +2458,8 @@ ht-degree: 0%
 * &lbrack;Resources&rbrack; ベースマテリアルはデフォルトで開かれています
 * &lbrack;Cache&rbrack;サムネールキャッシュフォルダーを見つける
 * &lbrack;Cache&rbrack;レンダーキャッシュフォルダを検索する
-* &amp;lbrack；パネル&rbrack;マテリアル設定パネルが一時的に非表示になる
-* &lbrack;Workflow&rbrack; Specular/光沢が一時的に無効になっています
+* &amp;lbrack；パネル&rbrack; マテリアル設定パネルが一時的に非表示になる
+* &lbrack;Workflow&rbrack; Specular/光沢度が一時的に無効になっています
 * &lbrack;MacOS&rbrack; Catalina OSバージョン公証
 * &lbrack;Content&rbrack; Delighterフィルターの新しいバージョン
 * &amp;lbrack；コンテンツ&amp;rbrack；新規画像コンテンツに応じた塗りつぶしフィルター
@@ -2357,15 +2470,15 @@ ht-degree: 0%
 
 * 新しいUIおよびアーキテクチャリリースでは、作成に関連する以前のすべてのバグは現在無効です
 * ツールヒントでトップバーのアイコンが非表示にならない(3D、2D、2D/3D)
-* &lbrack;Content&rbrack; Splatter filter accepts Atlas with complete Heightマップ
-* &lbrack;Content&rbrack; Transform filter works on images (scan1, scan2,...)
+* &lbrack;Content&rbrack; Splatter filter accepts Atlas with complete 高さマップ
+* &amp;lbrack；コンテンツ&rbrack;変形フィルターがイメージに対して機能する(scan1、scan2、...)
 
 **既知の問題：**
 
-* 1つのマテリアルに複数の区切り文字を使用することはお勧めしません
-* 古いNVIDIAドライバー（400.x未満）でDelighterがクラッシュする
+* 1つのマテリアルに複数の区切り記号を使用することはお勧めしません
+* 古いNVIDIAドライバー（400.x未満）のクラッシュを喜ばせる
 * スライダーに特定の値を入力するときは、昏睡やポイントを無視することができます
-* 「通常からHeight」フィルターは、MacOSでクラッシュする可能性があります
+* macOSで「Heightに垂直」フィルターがクラッシュすることがある
 
 ## ベータ版
 
@@ -2384,8 +2497,8 @@ ht-degree: 0%
 
 **既知の問題：**
 
-* 1つのマテリアルに複数の区切り文字を使用することはお勧めしません
-* 古いNVIDIAドライバー（400.x未満）でDelighterがクラッシュする
+* 1つのマテリアルに複数の区切り記号を使用することはお勧めしません
+* 古いNVIDIAドライバー（400.x未満）のクラッシュを喜ばせる
 * Delighterステージをすばやく表示トグルすることはお勧めしません
 * 画像読み込みレイヤーのプロパティパネルにTIF画像が表示されない
 * スライダーに特定の値を入力するときは、昏睡やポイントを無視することができます
@@ -2437,8 +2550,8 @@ ht-degree: 0%
 
 **既知の問題：**
 
-* 1つのマテリアルに複数の区切り文字を使用することはお勧めしません
-* 古いNVIDIAドライバー（400.x未満）でDelighterがクラッシュする
+* 1つのマテリアルに複数の区切り記号を使用することはお勧めしません
+* 古いNVIDIAドライバー（400.x未満）のクラッシュを喜ばせる
 * Delighterステージをすばやく表示トグルすることはお勧めしません
 * 画像読み込みレイヤーのプロパティパネルにTIF画像が表示されない
 * スライダーに特定の値を入力するときは、昏睡やポイントを無視することができます
@@ -2512,8 +2625,8 @@ ht-degree: 0%
 
 **既知の問題：**
 
-* 1つのマテリアルに複数の区切り文字を使用することはお勧めしません
-* 古いNVIDIAドライバー（400.x未満）でDelighterがクラッシュする
+* 1つのマテリアルに複数の区切り記号を使用することはお勧めしません
+* 古いNVIDIAドライバー（400.x未満）のクラッシュを喜ばせる
 * Delighterステージをすばやく表示トグルすることはお勧めしません
 * カスタム環境の読み込みが黒になることがある
 * 画像読み込みレイヤーのプロパティパネルにTIF画像が表示されない
@@ -2777,15 +2890,15 @@ ht-degree: 0%
 **修正済み：**
 
 * マテリアルの保存時にデフォルト名が不要
-* マテリアルを保存してSubstance Alchemistを再度開くと、フィルタパラメータが失われる
+* マテリアルを保存してSubstance Alchemistを再度開くと、フィルターパラメーターが失われる
 * &amp;lbrack；コンテンツ&rbrack; AOと曲率のブレンドの下から上へのロジックを修正
 
 **既知の問題：**
 
 * 以前のバージョンで作成されたマテリアルは、新しいバージョンでは使用できません。
-* ビットマップからマテリアルへの変換がSpecular/粗さのワークフローに対応していない
-* 1つのマテリアルに複数の区切り文字を使用することはお勧めしません
-* 古いNVIDIAドライバー（400.x未満）でDelighterがクラッシュする
+* ビットマップからマテリアルへの変換がSpecular/ラフネスワークフローに対応していない
+* 1つのマテリアルに複数の区切り記号を使用することはお勧めしません
+* 古いNVIDIAドライバー（400.x未満）のクラッシュを喜ばせる
 * Delighterステージの高速表示の切り替えは、パフォーマンスに影響します
 
 ### 0.2.0 – ベータキウイ
@@ -2795,21 +2908,21 @@ ht-degree: 0%
 **追加：**
 
 * ビューアの設定はセッション間で保存されます
-* マテリアル設定はセッション間で保存されます
+* マテリアルの設定はセッション間で保存されます
 * プロパティパネルの高速読み込み
 * &lbrack;Log&rbrack;ヘルプメニューからログファイルをエクスポート
 * &lbrack;UI&amp;rbrack；新規スライダースタイル
 * &lbrack;UI&amp;rbrack；プリセットと調整パネルを統合
 * &lbrack;UI&amp;rbrack；新規サムネールスタイル
 * ビューポートから直接アクセスできるディスプレイスメント、タイリング、シャドウの設定
-* &amp;lbrack；コンテンツ&amp;rbrack；新規デフォルトマテリアル
+* &lbrack;Content&amp;rbrack；新規デフォルトマテリアル
 * &lbrack;Content&rbrack; Moss Splatterアップデート
 * &lbrack;Framework&rbrack; Substance engineフレームワークを更新
 
 **修正済み：**
 
-* ラボの切り替えによるレイヤースタックの削除が修正されました
-* ビューポートに表示されるロード時間の値が正しい
+* ラボの切り替えによるレイヤースタックの削除は修正されました
+* ビューポートに表示されている読み込み時間の値が正しい
 * マテリアルワークフローのデフォルトチャンネルが正しく初期化されている
 * カスタムメッシュの読み込みを無効にする
 * ビットマップ書き出し
@@ -2818,8 +2931,8 @@ ht-degree: 0%
 **既知の問題：**
 
 * 以前のバージョンで作成されたマテリアルは、新しいバージョンでは使用できません。
-* 1つのマテリアルに複数の区切り文字を使用することはお勧めしません
-* 古いNVIDIAドライバー（400.x未満）でDelighterがクラッシュする
+* 1つのマテリアルに複数の区切り記号を使用することはお勧めしません
+* 古いNVIDIAドライバー（400.x未満）のクラッシュを喜ばせる
 * Delighterステージの高速表示の切り替えは、パフォーマンスに影響します
 
 ### 0.1.1-beta版ジャム
@@ -2874,5 +2987,5 @@ ht-degree: 0%
 
 **既知の問題：**
 
-* レイヤーの表示をすばやく切り替えて、画像を引き伸ばす
-* フォーカスでカメラの角度がリセットされる
+* レイヤーの表示/非表示をすばやく切り替えて、画像を伸縮
+* フォーカスでカメラ角度をリセット
