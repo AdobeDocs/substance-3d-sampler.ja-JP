@@ -1,8 +1,8 @@
 ---
 title: 低仕様モード
 description: ハードウェアが最小必要システム構成を満たしていない場合にSamplerで有効になるロースペックモードについて説明します。
-hold: true
-source-git-commit: 59761aab02bff266047813f1714e3f53ddcb805c
+hold: false
+source-git-commit: 69d23469c45aa42ef42ee767b4aa5f88f4b24d1c
 workflow-type: tm+mt
 source-wordcount: '222'
 ht-degree: 0%
@@ -28,7 +28,7 @@ ht-degree: 0%
 
 ![](../assets/low-spec-mode-export-message.png)
 
-*このメッセージは、**低仕様モード**&#x200B;で&#x200B;**書き出しウィンドウ**&#x200B;に表示され、追加情報を提供します。*
+*このメッセージは、**低仕様モード**で&#x200B;**書き出しウィンドウ**に表示され、追加情報を提供します。*
 
 ## 低仕様モードが有効になっているかどうかを確認する方法を教えてください。
 
