@@ -4,14 +4,12 @@ description: Substance 3D SamplerでOpenPBRを使用して、他の3Dエコシ�
 title: Substance 3D SamplerのOpenPBR
 user-guide-description: ''
 user-guide-title: ''
-hold: true
-source-git-commit: f077698d52b4016f90306a1b5ac9706e1f63d075
+hold: false
+source-git-commit: 69d23469c45aa42ef42ee767b4aa5f88f4b24d1c
 workflow-type: tm+mt
 source-wordcount: '150'
 ht-degree: 0%
-
 ---
-
 
 # Substance 3D SamplerのOpenPBR
 
@@ -21,7 +19,7 @@ OpenPBRは、オープンで物理的にベースのサーフェスシェーデ�
 
 Substance 3D Samplerでは、「チャンネル設定」でマテリアルをASM マテリアルモデルからOpenPBRに切り替えることができます。
 
-ASMマテリアルをOpenPBR マテリアルモデルにエクスポートすることも、その逆も可能です。
+また、ASMマテリアルをOpenPBR・マテリアルモデルにエクスポートすることも、その逆も可能です。
 
 >[!TIP]
 >

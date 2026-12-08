@@ -1,8 +1,8 @@
 ---
 description: 新機能、改善点、およびワークフローの機能強化について詳しくは、 Substance 3D Samplerバージョン6.1のリリースノートを確認してください。
 title: バージョン6.1
-hold: true
-source-git-commit: 038e30bc03e8fc8f3165cb5c84680495d8af718f
+hold: false
+source-git-commit: 69d23469c45aa42ef42ee767b4aa5f88f4b24d1c
 workflow-type: tm+mt
 source-wordcount: '318'
 ht-degree: 1%

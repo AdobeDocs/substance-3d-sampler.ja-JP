@@ -2,9 +2,9 @@
 user-guide-title: Substance 3D Sampler
 breadcrumb-title: Substance 3D Sampler
 user-guide-description: Substance 3D Sampler
-source-git-commit: 09278e59a21757710d15d1bb447002a4aecb25a7
+source-git-commit: 9baddda65ee90de68988da12b39d7fae21280731
 workflow-type: tm+mt
-source-wordcount: '641'
+source-wordcount: '653'
 ht-degree: 15%
 ---
 
@@ -56,6 +56,8 @@ ht-degree: 15%
     + [書き出しパネル](/help/interface/panels/share-panel.md)
     + [物理サイズパネル](/help/interface/panels/physical-size-panel.md)
     + [表示されるパラーメーターパネル](/help/interface/panels/exposed-parameters-panel.md)
+    + [マテリアルプリセット](/help/interface/panels/material-presets.md)
+    + [シェーダー設定パネル](/help/interface/panels/shader-settings-panel.md)
   + ツールとウィジェット{#tools-and-widgets}
     + [ツールとウィジェットの概要](/help/interface/tools-and-widgets/tools-and-widgets.md)
     + [スライダー](/help/interface/tools-and-widgets/sliders.md)
@@ -150,7 +152,7 @@ ht-degree: 15%
     + [汚れ](/help/filters/wear-and-finish/dirt.md)
     + [歯ぐきの廃棄](/help/filters/wear-and-finish/discarded-gums.md)
     + [Dust](/help/filters/wear-and-finish/dust.md)
-    + [侵食](/help/filters/wear-and-finish/erode.md)
+    + [収縮](/help/filters/wear-and-finish/erode.md)
     + [金属仕上げ](/help/filters/wear-and-finish/metal-finish.md)
     + {hide-from-toc}[木材の仕上げ](/help/filters/wear-and-finish/wood-finish.md)
     + [コケ](/help/filters/wear-and-finish/moss.md)
@@ -174,6 +176,9 @@ ht-degree: 15%
   + [ビットマップとして使用](/help/features-and-workflows/use-as-bitmap.md)
   + [Adobe Standard Material](/help/features-and-workflows/adobe-standard-material.md)
   + [OpenPBR](/help/features-and-workflows/openpbr.md)
+  + [ビットマップとして使用](/help/features-and-workflows/base-material.md)
+  + [生成ワークフロー](/help/features-and-workflows/generative-workflows.md)
+  + [パフォーマンスモード](/help/features-and-workflows/performance-mode.md)
   + 詳細マテリアル{#advanced-materials}
     + [詳細マテリアルを作成](../features-and-workflows/create-advanced-materials/advanced-materials.md)
     + [毛羽立ち](../features-and-workflows/create-advanced-materials/fuzz.md)

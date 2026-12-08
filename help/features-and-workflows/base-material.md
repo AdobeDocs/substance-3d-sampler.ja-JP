@@ -1,16 +1,14 @@
 ---
-breadcrumb-title: ''
+breadcrumb-title: ""
 description: マテリアルを効率的に編集するための優れた出発点であるSamplerでベースマテリアルを使用する方法について説明します。
-title: ビットマップとして使用
-user-guide-description: ''
-user-guide-title: ''
-source-git-commit: 0f989901713dd30f8f936de2445caf5dc70a9225
+title: ベースマテリアル
+user-guide-description: ""
+user-guide-title: ""
+source-git-commit: 1c96aba0485224fb7bdb40931f74b7b016a7a08f
 workflow-type: tm+mt
-source-wordcount: '574'
+source-wordcount: '573'
 ht-degree: 4%
-
 ---
-
 
 # ベースマテリアル
 
@@ -116,9 +114,9 @@ ht-degree: 4%
 
 ## チャネルの有効化：重要な手順
 
-ベースマテリアルパラメータにエフェクトを表示するには、マテリアルのチャンネル設定で、対応するチャンネルを有効にする必要があります。
+ベースマテリアルパラメーターにエフェクトを表示するには、マテリアルのチャンネル設定で、対応するチャンネルを有効にする必要があります。
 
 ### ベストプラクティス
 
 パラメーターを微調整する前に、そのチャンネルが有効になっていることを確認してください
-素材をクリーンで効率的に保つために必要なチャンネルのみを有効にします
+マテリアルをクリーンで効率的に保つために必要なチャンネルのみを有効にします

@@ -1,8 +1,8 @@
 ---
 description: Substance 3D Samplerの木目仕上げフィルターを使用して、様々な木目の表面仕上げとテクスチャをマテリアルに適用します。
 title: 木目仕上げ
-hold: true
-source-git-commit: f281c7ec254de74381b2565f835cc32e4de643d2
+hold: false
+source-git-commit: 69d23469c45aa42ef42ee767b4aa5f88f4b24d1c
 workflow-type: tm+mt
 source-wordcount: '368'
 ht-degree: 0%
