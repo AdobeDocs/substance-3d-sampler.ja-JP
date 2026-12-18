@@ -6,9 +6,9 @@ helpx_description: Sampler > Release Notes > All Changes
 title: すべての変更
 user-guide-description: ''
 user-guide-title: ''
-source-git-commit: 19e596468a9144ad032ba2a488487fd4582ee5e0
+source-git-commit: 5d4bac88a555a8d46d2480d1d835e116c28645f4
 workflow-type: tm+mt
-source-wordcount: '26210'
+source-wordcount: '26232'
 ht-degree: 0%
 ---
 
@@ -17,6 +17,15 @@ ht-degree: 0%
 新機能からバグ修正まで、Substance 3D Samplerに加えられたすべての変更を再編成します。
 
 ## バージョン6
+
+## V6.1.1リリースノート
+
+*（リリース：2026年12月15日）*
+
+**修正済み：**
+
+* &lbrack;3D ビュー&amp;rbrack；組み込みメッシュを修正
+* &lbrack;Application&rbrack; Fix sbsar export
 
 ## V6.1リリースノート
 

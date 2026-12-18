@@ -2,9 +2,9 @@
 description: 新機能、改善点、およびワークフローの機能強化について詳しくは、 Substance 3D Samplerバージョン6.1のリリースノートを確認してください。
 title: バージョン6.1
 hold: false
-source-git-commit: 19e596468a9144ad032ba2a488487fd4582ee5e0
+source-git-commit: 5d4bac88a555a8d46d2480d1d835e116c28645f4
 workflow-type: tm+mt
-source-wordcount: '1406'
+source-wordcount: '1424'
 ht-degree: 0%
 ---
 
@@ -34,11 +34,20 @@ Samplerでは、より高速で応答性の高いエクスペリエンスを実�
 
 ![](../assets/v6.1/6_1-Checked.png)
 
+## V6.1.1リリースノート
+
+*（リリース：2026年12月15日）*
+
+**修正済み：**
+
+* [3D ビュー]組み込みのメッシュを修正します
+* [アプリケーション] sbsar書き出しを修正
+
 ## V6.1リリースノート
 
 *（リリース：2026年12月8日）*
 
-## 追加日
+**追加済み**
 
 * &lbrack;3D ビュー&amp;rbrack；組み込みメッシュを再分割して更新する
 * &lbrack;Application&amp;rbrack；最小ハードウェア要件の警告をレポートする新しい方法
@@ -58,7 +67,7 @@ Samplerでは、より高速で応答性の高いエクスペリエンスを実�
 * &lbrack;UI&rbrack;ツール（イコライズ、切り抜き、タイリング、変形、修復、カラーなど）への左側のナビゲーションバーショートカット
 * &lbrack;UI&rbrack; qt-spectrumをアップグレードして最新のアイコンを取得
 
-## 固定
+**修正済み**
 
 * &lbrack;3D ビュー&amp;rbrack；直ちにUV オフセットと回転を修正、OpenPBRの標準スケールを除去
 * &lbrack;3D ビュー&rbrack; LinuxでのHydra ビューポートレンダリングの修正
